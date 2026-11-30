@@ -2,8 +2,8 @@ import Foundation
 import LukaCore
 
 @MainActor
-final class SonioxClient {
-    enum Event {
+public final class SonioxClient {
+    public enum Event {
         case connected
         /// `baseMs` is where this stream's audio began on the shared audio clock.
         case response(SonioxResponse, baseMs: Int)
@@ -12,17 +12,17 @@ final class SonioxClient {
         case reconnecting(attempt: Int)
     }
 
-    enum SonioxError: Error, Equatable {
+    public enum SonioxError: Error, Equatable, Sendable {
         case invalidKey, noCredits, rateLimited, config(String), network(String)
     }
 
     private static let maxReconnects = 5
 
-    var onEvent: (Event) -> Void = { _ in }
-    var carryover: () -> String? = { nil }
+    public var onEvent: (Event) -> Void = { _ in }
+    public var carryover: () -> String? = { nil }
     /// Milliseconds of audio sent so far, shared by every stream so their token times line up.
-    var clock: () -> Int = { 0 }
-    let lane: Int
+    public var clock: () -> Int = { 0 }
+    public let lane: Int
 
     private var baseMs = 0
 
@@ -47,13 +47,13 @@ final class SonioxClient {
     /// The stream now open has accepted its settings, so audio sent to it needs no keeping.
     private var confirmed = false
 
-    var isOpen: Bool { task != nil }
+    public var isOpen: Bool { task != nil }
 
-    init(lane: Int = 0) {
+    public init(lane: Int = 0) {
         self.lane = lane
     }
 
-    func connect(apiKey: String, region: SonioxRegion, config: SessionConfig) {
+    public func connect(apiKey: String, region: SonioxRegion, config: SessionConfig) {
         self.apiKey = apiKey
         endpoint = region.websocketURL
         self.config = config
@@ -157,6 +157,7 @@ final class SonioxClient {
         onEvent(.failed(error))
     }
 
+<<<<<<< HEAD:Sources/Luka/SonioxClient.swift
     /// Whether the audio was taken: sent, or held for the stream being reopened.
     @discardableResult
     func send(audio: Data) -> Bool {
@@ -167,6 +168,10 @@ final class SonioxClient {
         }
         // Until the stream is up it may still fail: keep a copy for the next one.
         if !confirmed { hold(audio) }
+=======
+    public func send(audio: Data) {
+        guard let task else { return }
+>>>>>>> upstream/main:Sources/LukaKit/Soniox/SonioxClient.swift
         lastAudio = .now
         task.send(.data(audio)) { _ in }
         return true
@@ -182,7 +187,7 @@ final class SonioxClient {
     }
 
     /// Flush pending words as final without ending the stream.
-    func finalize() {
+    public func finalize() {
         task?.send(.string(#"{"type":"finalize"}"#)) { _ in }
     }
 
@@ -191,8 +196,12 @@ final class SonioxClient {
         task.send(.string(#"{"type":"keepalive"}"#)) { _ in }
     }
 
+<<<<<<< HEAD:Sources/Luka/SonioxClient.swift
     /// Also ends a reconnect that is waiting to happen.
     func disconnect() {
+=======
+    public func disconnect() {
+>>>>>>> upstream/main:Sources/LukaKit/Soniox/SonioxClient.swift
         config = nil
         reconnecting = false
         dropPending()
@@ -220,7 +229,7 @@ final class SonioxClient {
 /// In Me / Them mode there are two streams on different audio: lane 0 hears the Mac (them),
 /// lane 1 the microphone (me), and each carries its own transcript.
 @MainActor
-final class SonioxStreams {
+public final class SonioxStreams {
     private static let maxLanes = 3
     private let clients: [SonioxClient]
     private var active = 1
@@ -230,14 +239,19 @@ final class SonioxStreams {
     /// Whether each lane returns translations, for the usage estimate.
     private var translates: [Bool] = []
 
+<<<<<<< HEAD:Sources/Luka/SonioxClient.swift
     var onEvent: (_ lane: Int, SonioxClient.Event) -> Void = { _, _ in }
     /// Audio handed to an open stream, in ms, and whether that stream translates. Soniox bills per stream.
     var onUsage: (_ ms: Int, _ translated: Bool) -> Void = { _, _ in }
     var carryover: () -> String? = { nil } {
+=======
+    public var onEvent: (_ lane: Int, SonioxClient.Event) -> Void = { _, _ in }
+    public var carryover: () -> String? = { nil } {
+>>>>>>> upstream/main:Sources/LukaKit/Soniox/SonioxClient.swift
         didSet { clients.forEach { $0.carryover = carryover } }
     }
 
-    init() {
+    public init() {
         clients = (0..<Self.maxLanes).map { SonioxClient(lane: $0) }
         for client in clients {
             client.onEvent = { [weak self] in self?.onEvent(client.lane, $0) }
@@ -245,10 +259,14 @@ final class SonioxStreams {
         }
     }
 
-    var isOpen: Bool { clients[0].isOpen }
+    public var isOpen: Bool { clients[0].isOpen }
 
+<<<<<<< HEAD:Sources/Luka/SonioxClient.swift
     /// `myVoice` opens Me / Them mode: `config` for the Mac audio, `myVoice` for the microphone.
     func connect(apiKey: String, region: SonioxRegion, config: SessionConfig, myVoice: SessionConfig? = nil) {
+=======
+    public func connect(apiKey: String, region: SonioxRegion, config: SessionConfig) {
+>>>>>>> upstream/main:Sources/LukaKit/Soniox/SonioxClient.swift
         disconnect()
         if let myVoice {
             split = true
@@ -264,6 +282,7 @@ final class SonioxStreams {
         for client in clients.prefix(active) { client.connect(apiKey: apiKey, region: region, config: config) }
     }
 
+<<<<<<< HEAD:Sources/Luka/SonioxClient.swift
     /// `lane` sends to one stream only, in Me / Them mode; otherwise every stream hears the audio.
     func send(audio: Data, lane: Int? = nil) {
         let ms = audio.count / 32
@@ -273,6 +292,9 @@ final class SonioxStreams {
             send(audio, ms: ms, to: clients[lane])
             return
         }
+=======
+    public func send(audio: Data) {
+>>>>>>> upstream/main:Sources/LukaKit/Soniox/SonioxClient.swift
         // The clock runs whether or not a stream is open, so a stream that reconnects stays aligned.
         sentMs += ms
         for client in clients.prefix(active) { send(audio, ms: ms, to: client) }
@@ -283,12 +305,17 @@ final class SonioxStreams {
         onUsage(ms, translates.indices.contains(client.lane) ? translates[client.lane] : true)
     }
 
-    func finalize() {
+    public func finalize() {
         for client in clients.prefix(active) { client.finalize() }
     }
 
+<<<<<<< HEAD:Sources/Luka/SonioxClient.swift
     /// Every stream, open or not: one waiting to reconnect would otherwise open again later and stay open.
     func disconnect() {
         for client in clients { client.disconnect() }
+=======
+    public func disconnect() {
+        for client in clients where client.isOpen { client.disconnect() }
+>>>>>>> upstream/main:Sources/LukaKit/Soniox/SonioxClient.swift
     }
 }

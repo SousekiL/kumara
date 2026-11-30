@@ -1,10 +1,12 @@
 import Foundation
 import LukaCore
+import LukaKit
 
 enum AudioSource: String, CaseIterable, Codable, Sendable {
     case system, microphone, both
 }
 
+<<<<<<< HEAD
 /// Which capture a chunk came from. Mixed unless Me / Them keeps the two apart.
 enum CaptureChannel: Sendable {
     case mixed, system, microphone
@@ -12,30 +14,40 @@ enum CaptureChannel: Sendable {
 
 /// Owns the capture devices, mixes them when both are on (or keeps them apart for Me / Them),
 /// and hands out 100 ms s16le chunks.
+=======
+/// Owns the capture devices and hands their samples to the mixer, which mixes them when both
+/// are on and hands out 100 ms s16le chunks.
+>>>>>>> upstream/main
 final class AudioPipeline: @unchecked Sendable {
-    private static let chunk = 1_600
-    /// When one source stalls this long, stop waiting for it and pad with silence.
-    private static let maxSkew = 4_800
-
     private let lock = NSLock()
+<<<<<<< HEAD
     private var system: [Int16] = []
     private var mic: [Int16] = []
     private var source: AudioSource = .system
     /// With both sources on, hand out each one on its own instead of mixing.
     private var separate = false
+=======
+    private let mixer = AudioMixer()
+>>>>>>> upstream/main
     private var systemCapture: SystemAudioCapture?
     private var micCapture: MicrophoneCapture?
     private var feed: FileFeed?
-    private var startedAt = Date.distantPast
-    private var heardSound = false
 
     /// Called on a capture thread.
+<<<<<<< HEAD
     var onChunk: @Sendable (Data, Float, CaptureChannel) -> Void = { _, _, _ in }
+=======
+    var onChunk: @Sendable (Data, Float) -> Void {
+        get { mixer.onChunk }
+        set { mixer.onChunk = newValue }
+    }
+>>>>>>> upstream/main
 
     var isRunning: Bool { lock.withLock { systemCapture != nil || micCapture != nil || feed != nil } }
 
     func start(_ source: AudioSource, microphone: String?, feedFile: URL?, separate: Bool = false) async throws {
         stop()
+<<<<<<< HEAD
         lock.withLock {
             self.source = source
             self.separate = separate && source == .both
@@ -44,21 +56,24 @@ final class AudioPipeline: @unchecked Sendable {
             startedAt = .now
             heardSound = false
         }
+=======
+        mixer.reset(mixing: source == .both)
+>>>>>>> upstream/main
         AudioLog.write("capture start: \(source.rawValue)")
         if let feedFile {
-            let feed = try FileFeed(url: feedFile) { [weak self] in self?.push($0, fromMic: false) }
+            let feed = try FileFeed(url: feedFile) { [mixer] in mixer.push($0, fromMic: false) }
             lock.withLock { self.feed = feed }
             feed.start()
             return
         }
         if source != .system {
             guard await MicrophoneCapture.requestAccess() else { throw CaptureError.microphoneDenied }
-            let capture = MicrophoneCapture(deviceUID: microphone) { [weak self] in self?.push($0, fromMic: true) }
+            let capture = MicrophoneCapture(deviceUID: microphone) { [mixer] in mixer.push($0, fromMic: true) }
             try capture.start()
             lock.withLock { micCapture = capture }
         }
         if source != .microphone {
-            let capture = SystemAudioCapture { [weak self] in self?.push($0, fromMic: false) }
+            let capture = SystemAudioCapture { [mixer] in mixer.push($0, fromMic: false) }
             do {
                 try capture.start()
             } catch {
@@ -79,6 +94,7 @@ final class AudioPipeline: @unchecked Sendable {
         f?.stop()
     }
 
+<<<<<<< HEAD
     private func push(_ samples: [Int16], fromMic: Bool) {
         var out: [[Int16]] = []
         var channel = CaptureChannel.mixed
@@ -133,21 +149,10 @@ final class AudioPipeline: @unchecked Sendable {
         }
     }
 
+=======
+>>>>>>> upstream/main
     static func silence(milliseconds: Int) -> Data {
-        Data(count: 16 * milliseconds * 2)
-    }
-
-    private static func encode(_ samples: [Int16]) -> Data {
-        samples.withUnsafeBufferPointer { Data(buffer: $0) }
-    }
-
-    /// 0…1, roughly perceptual: −60 dBFS maps to 0.
-    private static func level(_ samples: [Int16]) -> Float {
-        var sum: Float = 0
-        for s in samples { let f = Float(s) / 32768; sum += f * f }
-        let rms = (sum / Float(max(samples.count, 1))).squareRoot()
-        let db = 20 * log10(max(rms, 1e-6))
-        return max(0, min(1, (db + 60) / 60))
+        AudioMixer.silence(milliseconds: milliseconds)
     }
 }
 

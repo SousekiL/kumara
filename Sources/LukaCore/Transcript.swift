@@ -153,7 +153,7 @@ public final class Transcript: Identifiable {
     public let id: UUID
     /// When listening first started; until then, when the session was opened.
     public private(set) var createdAt: Date
-    /// Whether listening has started in this session. Saved sessions always have lines, so this is only for new ones.
+    /// Whether listening has started in this session. Loaded snapshots are always treated as started.
     public var hasStarted: Bool { !lines.isEmpty || startedListening }
     private var startedListening = false
     public var title: String { didSet { if title != oldValue { touch() } } }
@@ -276,6 +276,7 @@ public final class Transcript: Identifiable {
         nextLineID = s.nextLineID
         nextOrdinal = s.nextOrdinal
         nextColor = s.nextColor
+<<<<<<< HEAD
         summary = s.summary
         answers = s.answers ?? []
         tags = s.tags ?? []
@@ -289,6 +290,9 @@ public final class Transcript: Identifiable {
         speakerSuggestedLines = s.speakerSuggestedLines
         // Continue numbering Them streams past the saved ones, so new people aren't taken for earlier ones.
         themEpoch = max(themEpoch, speakers.keys.filter { $0.label.hasPrefix(Channel.themPrefix) }.map(\.epoch).max() ?? 0)
+=======
+        startedListening = true
+>>>>>>> upstream/main
     }
 
     public var snapshot: TranscriptSnapshot {
