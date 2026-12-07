@@ -1,5 +1,6 @@
 import Foundation
 import LukaCore
+import LukaKit
 
 /// The language model behind the summary and the answers, and what both share: the service and key,
 /// the language they write in, their text size, and the note about this conversation.

@@ -1,5 +1,6 @@
 import AppKit
 import LukaCore
+import LukaKit
 import SwiftUI
 
 enum CaptionStyle: String, CaseIterable, Sendable {
@@ -66,6 +67,9 @@ final class AppModel {
     /// The last 2 s heard during standby, sent on waking so the first words aren't lost.
     /// Each chunk keeps its Me / Them lane, or nil when every stream hears it.
     @ObservationIgnored private var preroll: [(data: Data, lane: Int?)] = []
+    /// Cancels a capture still starting (say, behind the microphone prompt) once listening pauses,
+    /// stops, fails or starts again.
+    @ObservationIgnored private var captureGeneration = 0
     /// Whether the open streams are Me / Them: set when they connect, so audio routes to match.
     @ObservationIgnored private var splitActive = false
     /// The microphone's latest level in Me / Them mode, so either voice keeps the session awake.
@@ -343,6 +347,13 @@ final class AppModel {
     }
 
     init() {
+        // Captions are laid out in LukaKit, shared with iOS; the Mac app brings its own fonts and sizes.
+        CaptionMetrics.makeFont = { @Sendable (family: String, size: CGFloat, weight: NSFont.Weight) -> NSFont in
+            LukaFont.ns(family, size: size, weight: weight)
+        }
+        CaptionMetrics.defaultOriginalSize = { @Sendable (size: CGFloat) -> CGFloat in
+            CGFloat(AppModel.defaultOriginalSize(for: Double(size)))
+        }
         Self.adoptOriginalSettings()
         let d = UserDefaults.standard
         let service = AssistantService()
@@ -480,6 +491,8 @@ final class AppModel {
         quiet.reset()
         preroll.removeAll()
         retriedRegion = false
+        captureGeneration += 1
+        let generation = captureGeneration
         if !client.isOpen {
             status = .connecting
             connectStream()
@@ -496,14 +509,20 @@ final class AppModel {
         Task {
             do {
                 try await audio.start(audioSource, microphone: microphone, feedFile: feedFile, separate: splitsBySource)
+                // Listening may have stopped or failed while capture was starting.
+                if generation != captureGeneration || !isListening { audio.stop() }
             } catch {
+                guard generation == captureGeneration else { return }
                 client.disconnect()
+                level = 0
+                startedAt = nil
                 status = .error(error.localizedDescription)
             }
         }
     }
 
     func pause() {
+        captureGeneration += 1
         audio.stop()
         level = 0
         guard client.isOpen else {
@@ -530,6 +549,8 @@ final class AppModel {
     }
 
     private func heard(_ data: Data, level: Float, channel: CaptureChannel = .mixed) {
+        // A chunk already on its way when listening stopped.
+        guard isListening else { return }
         // Me / Them: the microphone goes to lane 1, the Mac audio to lane 0. Audio still separated
         // after the streams went back to one (a setting just changed) goes to every stream.
         let lane: Int? = splitActive && channel != .mixed ? (channel == .microphone ? 1 : 0) : nil
@@ -653,6 +674,7 @@ final class AppModel {
 
     /// Stops the audio and the stream without sending anything more to the model.
     private func stopListening() {
+        captureGeneration += 1
         audio.stop()
         client.disconnect()
         idleDisconnect?.cancel()
@@ -790,9 +812,11 @@ final class AppModel {
                 return
             }
         }
+        captureGeneration += 1
         audio.stop()
         client.disconnect()
         level = 0
+        startedAt = nil
         status = .error(Self.message(for: error))
     }
 
@@ -864,6 +888,7 @@ final class AppModel {
 
     /// The first-run key field: keeps the key only if Soniox accepts it somewhere.
     func submitKey(_ key: String) async -> KeyCheck.Result {
+        let key = key.trimmingCharacters(in: .whitespacesAndNewlines)
         keyCheck?.cancel()
         keyState = .checking
         let result = await KeyCheck.run(key)
@@ -930,6 +955,12 @@ final class AppModel {
             do {
                 try await audio.start(audioSource, microphone: microphone, feedFile: feedFile, separate: splitsBySource)
             } catch {
+                // Capture broke after listening started: close everything, as a failed start does.
+                captureGeneration += 1
+                audio.stop()
+                client.disconnect()
+                level = 0
+                startedAt = nil
                 status = .error(error.localizedDescription)
             }
         }

@@ -4,27 +4,30 @@ import LukaCore
 /// Sessions live as one JSON file each in Application Support/Luka/Sessions.
 @MainActor
 @Observable
-final class SessionStore {
-    struct Summary: Identifiable, Equatable {
-        let id: UUID
-        var title: String
-        let createdAt: Date
-        var updatedAt: Date
-        var preview: String
-        var tags: [String]
+public final class SessionStore {
+    public struct Summary: Identifiable, Equatable {
+        public let id: UUID
+        public var title: String
+        public let createdAt: Date
+        public var updatedAt: Date
+        public var preview: String
+        public var tags: [String]
     }
 
-    private(set) var summaries: [Summary] = []
+    public private(set) var summaries: [Summary] = []
     @ObservationIgnored private var cache: [UUID: Transcript] = [:]
     @ObservationIgnored private var savedRevision: [UUID: Int] = [:]
     /// Deleted sessions stay out for good, even if a closing view asks to save them afterwards.
     @ObservationIgnored private var deleted: Set<UUID> = []
     @ObservationIgnored private let directory: URL
-    /// Encoding and writing happen here, in order, off the main thread.
-    @ObservationIgnored private let disk = DispatchQueue(label: "luka.sessions.disk", qos: .utility)
+    /// Encoding and writing happen here, in order, off the main thread. One queue for every store,
+    /// so a store opened afterwards reads what an earlier one wrote.
+    private static let disk = DispatchQueue(label: "luka.sessions.disk", qos: .utility)
+    private var disk: DispatchQueue { Self.disk }
 
-    init() {
-        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+    /// `base` holds the Luka folder; Application Support by default. `--sessions-dir` overrides both.
+    public init(base: URL? = nil) {
+        let base = base ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         let args = ProcessInfo.processInfo.arguments
         if let i = args.firstIndex(of: "--sessions-dir"), args.indices.contains(i + 1) {
             directory = URL(fileURLWithPath: args[i + 1], isDirectory: true)
@@ -54,7 +57,7 @@ final class SessionStore {
         summaries.sort { $0.createdAt > $1.createdAt }
     }
 
-    func transcript(_ id: UUID) -> Transcript? {
+    public func transcript(_ id: UUID) -> Transcript? {
         if let cached = cache[id] { return cached }
         // A write still on its way must land before the file is read.
         disk.sync {}
@@ -66,19 +69,25 @@ final class SessionStore {
         return transcript
     }
 
-    func track(_ transcript: Transcript) {
+    public func track(_ transcript: Transcript) {
         guard !deleted.contains(transcript.id) else { return }
         cache[transcript.id] = transcript
     }
 
+    /// Whether the session has been written. The list fills in after launch, so a file on disk counts too.
+    public func isSaved(_ id: UUID) -> Bool {
+        guard !deleted.contains(id) else { return false }
+        return summaries.contains { $0.id == id } || FileManager.default.fileExists(atPath: url(id).path)
+    }
+
     /// Writes the session if it changed. A session with nothing said is written only when the
     /// reader has prepared it, by writing its background.
-    func save(_ transcript: Transcript) {
+    public func save(_ transcript: Transcript) {
         guard !deleted.contains(transcript.id) else { return }
         cache[transcript.id] = transcript
         let prepared = SessionBackground.isWritten(transcript.background) || !transcript.documents.isEmpty
         // One already written is written again, so a background that was cleared doesn't come back.
-        let written = summaries.contains { $0.id == transcript.id }
+        let written = isSaved(transcript.id)
         guard !transcript.lines.isEmpty || prepared || written, savedRevision[transcript.id] != transcript.revision else { return }
         let snapshot = transcript.snapshot
         let file = url(transcript.id)
@@ -98,16 +107,16 @@ final class SessionStore {
 
     /// Writes every open session that changed: a typed question or a refreshed summary can land
     /// in a session that isn't the live one.
-    func saveDirty() {
+    public func saveDirty() {
         for t in Array(cache.values) where savedRevision[t.id] != t.revision { save(t) }
     }
 
     /// Waits for writes on their way: before quitting.
-    func flush() {
+    public func flush() {
         disk.sync {}
     }
 
-    func delete(_ id: UUID) {
+    public func delete(_ id: UUID) {
         deleted.insert(id)
         let file = url(id)
         // After any write queued for it, so the file doesn't come back.

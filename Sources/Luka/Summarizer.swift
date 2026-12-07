@@ -1,5 +1,6 @@
 import Foundation
 import LukaCore
+import LukaKit
 
 /// Keeps the live session's summary up to date with the assistant's model, one request at a time:
 /// running notes appended as talk comes in, shaped by the mode.

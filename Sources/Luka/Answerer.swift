@@ -1,5 +1,6 @@
 import AppKit
 import LukaCore
+import LukaKit
 import PDFKit
 
 /// Answers questions heard in the conversation, with the assistant's model, drawing first

@@ -1,5 +1,6 @@
 import AppKit
 import LukaCore
+import LukaKit
 import SwiftUI
 
 /// A small button on the right edge of the screen while Luka listens, and the panel it opens:
