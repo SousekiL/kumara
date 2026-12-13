@@ -151,7 +151,7 @@ def s03(n, plate=None):
 
 
 # ---------------------------------------------------------------- s04 紫鹊界梯田·蓝调水镜 (dark, mid)
-def _contours(sag, seed, w0, wk, warp_amp=46.0, warp_cell=260):
+def _contours(sag, seed, w0, wk, warp_amp=46.0, warp_cell=260, Lmin=150.0, Lvar=420.0):
     """Stacked contour bands under the arc: returns (band index, fraction inside band, cell hash, along-arc fraction)."""
     d, s, ang = polar(sag)
     n1 = fbm(W, H, warp_cell, seed, 4); n2 = fbm(W, H, 60, seed + 1, 3)
@@ -159,7 +159,7 @@ def _contours(sag, seed, w0, wk, warp_amp=46.0, warp_cell=260):
     dw = np.maximum(dw, 0)
     B = np.log1p(wk * dw / w0) / wk
     k = np.floor(B); frac = B - k
-    L = 150 + 420 * hash01(k.astype(np.int64), np.int64(seed))                              # paddy length per terrace
+    L = Lmin + Lvar * hash01(k.astype(np.int64), np.int64(seed))                             # paddy length per terrace
     off = 900 * hash01(k.astype(np.int64), np.int64(seed + 7))
     sc = (s * (1 + 0.0009 * dw) + off + 60 * (n1 - 0.5)) / L
     c = np.floor(sc)
@@ -167,26 +167,32 @@ def _contours(sag, seed, w0, wk, warp_amp=46.0, warp_cell=260):
 
 
 def s04(n):
+    """Blue-hour terraces: long continuous water strips stacked like contour lines, thin dark bunds between them."""
     sag = PROFILES["mid"]; xx, yy = grid()
-    d, dw, k, frac, c, cf, L = _contours(sag, 41, 8.0, 0.085)
+    d, dw, k, frac, c, cf, L = _contours(sag, 41, 8.0, 0.085, warp_amp=64.0, warp_cell=300, Lmin=1300.0, Lvar=2600.0)
     sky = vgrad("#0C1722", "#14232F", 0.0, 0.5)
-    tone = hash01(k, c, np.int64(3)); ph = hash01(k, c, np.int64(5)) * 6.283
-    glow = hash01(k, c, np.int64(9)) > 0.90
-    water_mask = smooth(0.20, 0.26, frac) * smooth(0.012, 0.03, cf) * (d > 0)
+    along = fbm(W, H, 420, 44, 3, stretch=(5, 1))                                           # slow change of reflection along a strip
+    tone = np.clip(1.35 * (hash01(k, c, np.int64(3)) - 0.5) + 0.75 * (along - 0.5) + 0.5, 0, 1) ** 1.3
+    ph = hash01(k, c, np.int64(5)) * 6.283
+    glow = hash01(k, c, np.int64(9)) > 0.965
+    bund_w = 0.10 + 0.05 * hash01(k, np.int64(11))                                             # bund = upper edge of each strip
+    water_mask = smooth(bund_w, bund_w + 0.05, frac) * smooth(0.002, 0.008, cf) * (1 - smooth(0.992, 0.998, cf)) * (d > 0)
     far = 1 - frac                                                                             # 1 at the far edge of each paddy
-    lip = np.exp(-((frac - 0.20) / 0.035) ** 2) * (d > 2)
-    tex = fbm(W, H, 5, 43, 2, stretch=(4, 1))
+    lip = np.exp(-((frac - bund_w - 0.02) / 0.02) ** 2) * (d > 2)                              # wet light line under each bund
+    grass = fbm(W, H, 4, 45, 2, stretch=(3, 1))
+    tex = fbm(W, H, 5, 43, 2, stretch=(6, 1))
     rim = np.exp(-((d - 2.0) / 2.2) ** 2)
+    horizon = 1 - smooth(0, 520, d)                                                            # strips nearer the crest mirror brighter sky
     for i in range(n):
         t = i / max(n - 1, 1)
-        fl = 0.86 + 0.14 * np.sin(ph + 6.283 * 0.8 * t)
-        bright = np.clip((0.30 + 0.70 * tone) * (0.55 + 0.45 * far ** 0.8) * fl, 0, 1)
-        water = ramp(bright, [(0.0, "#16262F"), (0.35, "#2B4856"), (0.7, "#5E93A2"), (1.0, "#A9D2DA")])
-        warm = ramp(bright, [(0.0, "#3A2A22"), (0.5, "#B48A66"), (1.0, "#F0D2AE")])
-        water = np.where(glow[..., None], warm, water) * (1 + 0.06 * (tex - 0.5))[..., None]
-        earth = flat("#081017") * (0.8 + 0.5 * tex)[..., None]
+        fl = 0.92 + 0.08 * np.sin(ph + 6.283 * 0.8 * t)
+        bright = np.clip((0.10 + 0.80 * tone + 0.22 * horizon) * (0.45 + 0.55 * far ** 1.6) * fl, 0, 1)
+        water = ramp(bright, [(0.0, "#13222B"), (0.35, "#294553"), (0.7, "#5C8FA0"), (1.0, "#A6CDD6")])
+        warm = ramp(bright, [(0.0, "#2E2620"), (0.5, "#8E7058"), (1.0, "#D8BC98")])
+        water = np.where(glow[..., None], 0.5 * water + 0.5 * warm, water) * (1 + 0.05 * (tex - 0.5))[..., None]
+        earth = flat("#0A1218") * (0.75 + 0.5 * grass)[..., None]
         land = earth * (1 - water_mask[..., None]) + water * water_mask[..., None]
-        land = over(land, "#1D3340", 0.5 * lip)
+        land = over(land, "#3C6272", 0.45 * lip * water_mask)
         land = over(land, "#B9DDE3", 0.85 * rim)                                              # the topmost mirror catches the sky
         land = land * (1 - 0.35 * smooth(380, 620, d))[..., None]
         m = below(sag, 1.2)[..., None]

@@ -343,7 +343,7 @@ def s16(frames=12, spin_total=2.6):
     reset(samples=56, bg="#0C0D0F", ambient=0.04, ambient_col="#B8C8E0")
     R = R_MID
     root = add(bpy.data.objects.new("head", None))
-    steel, nt, b = principled("steel", Base_Color="#4E545B", Metallic=1.0, Roughness=0.42)
+    steel, nt, b = principled("steel", Base_Color="#6E747C", Metallic=0.6, Roughness=0.46)
     sc = noise(nt, 1.2, 6, 0.65); rr = nt.nodes.new("ShaderNodeMapRange"); rr.inputs[3].default_value = 0.28; rr.inputs[4].default_value = 0.62
     nt.links.new(sc.outputs["Fac"], rr.inputs[0]); nt.links.new(rr.outputs[0], b.inputs["Roughness"])
     pit = noise(nt, 9.0, 4, 0.6); nt.links.new(bump(nt, pit.outputs["Fac"], 0.25, 0.04), b.inputs["Normal"])
@@ -383,7 +383,8 @@ def s16(frames=12, spin_total=2.6):
     for a in np.arange(-36.0, 36.01, 1.2):                            # bolt circle
         _cyl("bolt", 0.11, 0.12, pol(27.85, a, 0.06), (0, 0, 0), bright, root, verts=12)
     area("rake", (-40, -22, 10), (0, 0, ZC - 2), (10, 24), 15000, "#DCE8FF", spread=math.radians(120))
-    area("top", (0, -30, 40), (0, 0, ZC - 2), (40, 8), 4200, "#FFFFFF")
+    area("top", (0, -30, 40), (0, 0, ZC - 2), (40, 8), 6500, "#FFFFFF")
+    card("sky", (0, -42, 26), (0, 0, ZC - 4), (64, 30), 2.2, "#DCE5F0", 1.3)            # something for the steel to mirror
     area("warm", (30, -26, -8), (4, 0, ZC - 4), (8, 20), 3000, "#FFB070")
     outs = []
     root.rotation_mode = "ZXY"; root.location = (0, 0, ZC - R)
