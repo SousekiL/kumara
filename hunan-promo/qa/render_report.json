@@ -1,0 +1,197 @@
+{
+  "audio": "audio/score.wav",
+  "shots": [
+    {
+      "id": "s01",
+      "name": "洞庭晨雾·渔舟",
+      "source": "sequence",
+      "route": "ai_video",
+      "frames": 48,
+      "files": 48
+    },
+    {
+      "id": "s02",
+      "name": "天门洞·吐雾",
+      "source": "sequence",
+      "route": "ai_video",
+      "frames": 36,
+      "files": 36
+    },
+    {
+      "id": "s03",
+      "name": "《潇湘图》·墨色洇开",
+      "source": "sequence",
+      "route": "ai_still",
+      "frames": 36,
+      "files": 36
+    },
+    {
+      "id": "s04",
+      "name": "紫鹊界梯田·蓝调水镜",
+      "source": "sequence",
+      "route": "ai_still",
+      "frames": 24,
+      "files": 24
+    },
+    {
+      "id": "s05",
+      "name": "稻穗·微距",
+      "source": "sequence",
+      "route": "ai_video",
+      "frames": 24,
+      "files": 24
+    },
+    {
+      "id": "s06",
+      "name": "辣椒·晒秋",
+      "source": "sequence",
+      "route": "blender",
+      "frames": 24,
+      "files": 24
+    },
+    {
+      "id": "s07",
+      "name": "湘绣·丝线",
+      "source": "sequence",
+      "route": "code",
+      "frames": 24,
+      "files": 24
+    },
+    {
+      "id": "s08",
+      "name": "马王堆·云纹漆盘",
+      "source": "sequence",
+      "route": "blender",
+      "frames": 18,
+      "files": 18
+    },
+    {
+      "id": "s09",
+      "name": "帛书地形图·九嶷山",
+      "source": "sequence",
+      "route": "code",
+      "frames": 18,
+      "files": 18
+    },
+    {
+      "id": "s10",
+      "name": "铜官窑·窑火",
+      "source": "sequence",
+      "route": "ai_video",
+      "frames": 12,
+      "files": 12
+    },
+    {
+      "id": "s11",
+      "name": "醴陵·釉下五彩",
+      "source": "still",
+      "route": "blender",
+      "frames": 12,
+      "files": 1
+    },
+    {
+      "id": "s12",
+      "name": "苗银·项圈",
+      "source": "still",
+      "route": "blender",
+      "frames": 12,
+      "files": 1
+    },
+    {
+      "id": "s13",
+      "name": "茶山·晨雾",
+      "source": "sequence",
+      "route": "ai_still",
+      "frames": 12,
+      "files": 12
+    },
+    {
+      "id": "s14",
+      "name": "南岳衡山·祝融峰黎明",
+      "source": "sequence",
+      "route": "ai_still",
+      "frames": 12,
+      "files": 12
+    },
+    {
+      "id": "s15",
+      "name": "株洲·高铁车头",
+      "source": "still",
+      "route": "blender",
+      "frames": 12,
+      "files": 1
+    },
+    {
+      "id": "s16",
+      "name": "长沙·盾构刀盘",
+      "source": "sequence",
+      "route": "blender",
+      "frames": 12,
+      "files": 12
+    },
+    {
+      "id": "s17",
+      "name": "橘子洲·橘",
+      "source": "still",
+      "route": "blender",
+      "frames": 6,
+      "files": 1
+    },
+    {
+      "id": "s18",
+      "name": "土家织锦·西兰卡普",
+      "source": "sequence",
+      "route": "code",
+      "frames": 6,
+      "files": 6
+    },
+    {
+      "id": "s19",
+      "name": "湘莲·荷叶露珠",
+      "source": "still",
+      "route": "blender",
+      "frames": 6,
+      "files": 1
+    },
+    {
+      "id": "s20",
+      "name": "湘西苗鼓",
+      "source": "still",
+      "route": "blender",
+      "frames": 6,
+      "files": 1
+    },
+    {
+      "id": "s21",
+      "name": "洞庭江豚",
+      "source": "sequence",
+      "route": "ai_still",
+      "frames": 6,
+      "files": 6
+    },
+    {
+      "id": "s22",
+      "name": "安化黑茶·千两茶切片",
+      "source": "still",
+      "route": "blender",
+      "frames": 6,
+      "files": 1
+    },
+    {
+      "id": "s23",
+      "name": "浏阳烟花",
+      "source": "sequence",
+      "route": "code",
+      "frames": 12,
+      "files": 12
+    },
+    {
+      "id": "s24",
+      "name": "洞庭夜·回到湖上",
+      "source": "sequence",
+      "route": "code",
+      "frames": 96,
+      "files": 96
+    }
+  ]
+}

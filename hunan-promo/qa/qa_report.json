@@ -1,0 +1,1821 @@
+{
+  "film": "final.mp4",
+  "container": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24.0,
+    "frames": 480,
+    "sar": "1:1",
+    "pix_fmt": "yuv420p",
+    "codec": "h264",
+    "audio": "aac",
+    "duration_s": 20.0
+  },
+  "cuts": {
+    "count": 23,
+    "on_beat_grid": true,
+    "all_hard": true,
+    "stray_cut_like_changes": [],
+    "rows": [
+      {
+        "frame": 48,
+        "time": 2.0,
+        "beat": 4.0,
+        "change": 0.5609,
+        "vs_neighbours": 146.0,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 84,
+        "time": 3.5,
+        "beat": 7.0,
+        "change": 0.4682,
+        "vs_neighbours": 93.1,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 120,
+        "time": 5.0,
+        "beat": 10.0,
+        "change": 0.5381,
+        "vs_neighbours": 134.1,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 144,
+        "time": 6.0,
+        "beat": 12.0,
+        "change": 0.5785,
+        "vs_neighbours": 144.0,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 168,
+        "time": 7.0,
+        "beat": 14.0,
+        "change": 0.6237,
+        "vs_neighbours": 162.0,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 192,
+        "time": 8.0,
+        "beat": 16.0,
+        "change": 0.6719,
+        "vs_neighbours": 116.8,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 216,
+        "time": 9.0,
+        "beat": 18.0,
+        "change": 0.5594,
+        "vs_neighbours": 102.2,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 234,
+        "time": 9.75,
+        "beat": 19.5,
+        "change": 0.5235,
+        "vs_neighbours": 105.7,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 252,
+        "time": 10.5,
+        "beat": 21.0,
+        "change": 0.4273,
+        "vs_neighbours": 18.3,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 264,
+        "time": 11.0,
+        "beat": 22.0,
+        "change": 0.5249,
+        "vs_neighbours": 22.9,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 276,
+        "time": 11.5,
+        "beat": 23.0,
+        "change": 0.6047,
+        "vs_neighbours": 169.0,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 288,
+        "time": 12.0,
+        "beat": 24.0,
+        "change": 0.5561,
+        "vs_neighbours": 155.4,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 300,
+        "time": 12.5,
+        "beat": 25.0,
+        "change": 0.6033,
+        "vs_neighbours": 155.2,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 312,
+        "time": 13.0,
+        "beat": 26.0,
+        "change": 0.7078,
+        "vs_neighbours": 180.7,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 324,
+        "time": 13.5,
+        "beat": 27.0,
+        "change": 0.6945,
+        "vs_neighbours": 48.0,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 336,
+        "time": 14.0,
+        "beat": 28.0,
+        "change": 0.625,
+        "vs_neighbours": 42.7,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 342,
+        "time": 14.25,
+        "beat": 28.5,
+        "change": 0.6238,
+        "vs_neighbours": 94.4,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 348,
+        "time": 14.5,
+        "beat": 29.0,
+        "change": 0.5891,
+        "vs_neighbours": 86.2,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 354,
+        "time": 14.75,
+        "beat": 29.5,
+        "change": 0.5002,
+        "vs_neighbours": 118.9,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 360,
+        "time": 15.0,
+        "beat": 30.0,
+        "change": 0.5148,
+        "vs_neighbours": 133.4,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 366,
+        "time": 15.25,
+        "beat": 30.5,
+        "change": 0.5734,
+        "vs_neighbours": 160.2,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 372,
+        "time": 15.5,
+        "beat": 31.0,
+        "change": 0.1159,
+        "vs_neighbours": 6.6,
+        "single_frame_hard_cut": true
+      },
+      {
+        "frame": 384,
+        "time": 16.0,
+        "beat": 32.0,
+        "change": 0.1869,
+        "vs_neighbours": 9.8,
+        "single_frame_hard_cut": true
+      }
+    ]
+  },
+  "motion": [
+    {
+      "id": "s01",
+      "median_change": 0.00358,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s02",
+      "median_change": 0.00382,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s03",
+      "median_change": 0.0049,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s04",
+      "median_change": 0.00379,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s05",
+      "median_change": 0.00521,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s06",
+      "median_change": 0.00235,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s07",
+      "median_change": 0.0076,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s08",
+      "median_change": 0.00298,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s09",
+      "median_change": 0.00355,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s10",
+      "median_change": 0.02317,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s11",
+      "median_change": 0.00286,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s12",
+      "median_change": 0.00162,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s13",
+      "median_change": 0.00275,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s14",
+      "median_change": 0.00389,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s15",
+      "median_change": 0.00392,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s16",
+      "median_change": 0.01453,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s17",
+      "median_change": 0.00396,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s18",
+      "median_change": 0.0064,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s19",
+      "median_change": 0.00384,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s20",
+      "median_change": 0.00325,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s21",
+      "median_change": 0.00319,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s22",
+      "median_change": 0.00153,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s23",
+      "median_change": 0.01756,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    },
+    {
+      "id": "s24",
+      "median_change": 0.00328,
+      "moving": true,
+      "frozen_frames": 0,
+      "jump_frames": 0
+    }
+  ],
+  "arc": {
+    "tolerance_px": 3.0,
+    "lock_point": [
+      960.0,
+      545.4
+    ],
+    "plates": [
+      {
+        "id": "s01",
+        "name": "洞庭晨雾·渔舟",
+        "arc": "flat",
+        "tone": "L",
+        "source": "sequence",
+        "dx": [
+          -0.34,
+          0.07,
+          0.29
+        ],
+        "dy": [
+          -2.47,
+          -2.45,
+          -2.52
+        ],
+        "R_ratio": [
+          0.998,
+          0.998,
+          0.996
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          1.44,
+          1.37,
+          1.37
+        ],
+        "drift_px": 2.52,
+        "drift_in_shot_px": 0.07,
+        "ok": true
+      },
+      {
+        "id": "s02",
+        "name": "天门洞·吐雾",
+        "arc": "steep",
+        "tone": "D",
+        "source": "sequence",
+        "dx": [
+          0.1,
+          0.12,
+          0.17
+        ],
+        "dy": [
+          -2.36,
+          -2.38,
+          -2.37
+        ],
+        "R_ratio": [
+          1.006,
+          1.005,
+          1.006
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          2.1,
+          2.09,
+          2.1
+        ],
+        "drift_px": 2.38,
+        "drift_in_shot_px": 0.02,
+        "ok": true
+      },
+      {
+        "id": "s03",
+        "name": "《潇湘图》·墨色洇开",
+        "arc": "mid",
+        "tone": "L",
+        "source": "sequence",
+        "dx": [
+          0.48,
+          -0.05,
+          -0.19
+        ],
+        "dy": [
+          -1.4,
+          -1.49,
+          -1.48
+        ],
+        "R_ratio": [
+          1.007,
+          0.998,
+          0.998
+        ],
+        "coverage": [
+          0.841,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          1.11,
+          0.73,
+          0.75
+        ],
+        "drift_px": 1.49,
+        "drift_in_shot_px": 0.09,
+        "ok": true
+      },
+      {
+        "id": "s04",
+        "name": "紫鹊界梯田·蓝调水镜",
+        "arc": "mid",
+        "tone": "D",
+        "source": "sequence",
+        "dx": [
+          0.2,
+          0.29,
+          0.27
+        ],
+        "dy": [
+          -1.16,
+          -1.14,
+          -1.21
+        ],
+        "R_ratio": [
+          0.999,
+          0.999,
+          1.0
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          0.35,
+          0.45,
+          0.32
+        ],
+        "drift_px": 1.21,
+        "drift_in_shot_px": 0.07,
+        "ok": true
+      },
+      {
+        "id": "s05",
+        "name": "稻穗·微距",
+        "arc": "steep",
+        "tone": "L",
+        "source": "sequence",
+        "dx": [
+          -0.03,
+          -0.28,
+          -0.63
+        ],
+        "dy": [
+          1.61,
+          1.34,
+          1.53
+        ],
+        "R_ratio": [
+          0.999,
+          0.998,
+          1.0
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          2.37,
+          2.44,
+          2.39
+        ],
+        "drift_px": 1.61,
+        "drift_in_shot_px": 0.27,
+        "ok": true
+      },
+      {
+        "id": "s06",
+        "name": "辣椒·晒秋",
+        "arc": "steep",
+        "tone": "D",
+        "source": "sequence",
+        "dx": [
+          -0.72,
+          -0.1,
+          0.51
+        ],
+        "dy": [
+          -0.05,
+          -0.22,
+          -0.07
+        ],
+        "R_ratio": [
+          0.998,
+          0.999,
+          0.999
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          2.89,
+          2.85,
+          2.77
+        ],
+        "drift_px": 0.22,
+        "drift_in_shot_px": 0.17,
+        "ok": true
+      },
+      {
+        "id": "s07",
+        "name": "湘绣·丝线",
+        "arc": "mid",
+        "tone": "L",
+        "source": "sequence",
+        "dx": [
+          3.43,
+          -0.29,
+          -1.59
+        ],
+        "dy": [
+          -1.06,
+          -0.59,
+          -0.71
+        ],
+        "R_ratio": [
+          1.004,
+          0.999,
+          0.996
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          2.03,
+          1.89,
+          1.18
+        ],
+        "drift_px": 1.06,
+        "drift_in_shot_px": 0.47,
+        "ok": true
+      },
+      {
+        "id": "s08",
+        "name": "马王堆·云纹漆盘",
+        "arc": "mid",
+        "tone": "D",
+        "source": "sequence",
+        "dx": [
+          -0.69,
+          -0.92,
+          -0.79
+        ],
+        "dy": [
+          0.57,
+          0.57,
+          0.55
+        ],
+        "R_ratio": [
+          1.006,
+          1.006,
+          1.006
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          3.1,
+          3.1,
+          3.12
+        ],
+        "drift_px": 0.57,
+        "drift_in_shot_px": 0.02,
+        "ok": true
+      },
+      {
+        "id": "s09",
+        "name": "帛书地形图·九嶷山",
+        "arc": "mid",
+        "tone": "L",
+        "source": "sequence",
+        "dx": [
+          0.01,
+          -0.03,
+          -0.04
+        ],
+        "dy": [
+          -0.05,
+          -0.04,
+          -0.04
+        ],
+        "R_ratio": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          0.94,
+          0.94,
+          0.95
+        ],
+        "drift_px": 0.05,
+        "drift_in_shot_px": 0.01,
+        "ok": true
+      },
+      {
+        "id": "s10",
+        "name": "铜官窑·窑火",
+        "arc": "mid",
+        "tone": "D",
+        "source": "sequence",
+        "dx": [
+          0.17,
+          -0.18,
+          -0.16
+        ],
+        "dy": [
+          -1.31,
+          -1.27,
+          -1.27
+        ],
+        "R_ratio": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          0.62,
+          0.62,
+          0.62
+        ],
+        "drift_px": 1.31,
+        "drift_in_shot_px": 0.04,
+        "ok": true
+      },
+      {
+        "id": "s11",
+        "name": "醴陵·釉下五彩",
+        "arc": "steep",
+        "tone": "L",
+        "source": "still",
+        "dx": [
+          -0.15,
+          -0.15,
+          -0.15
+        ],
+        "dy": [
+          0.06,
+          0.06,
+          0.06
+        ],
+        "R_ratio": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          0.69,
+          0.69,
+          0.69
+        ],
+        "drift_px": 0.06,
+        "drift_in_shot_px": 0.0,
+        "ok": true
+      },
+      {
+        "id": "s12",
+        "name": "苗银·项圈",
+        "arc": "mid",
+        "tone": "D",
+        "source": "still",
+        "dx": [
+          0.35,
+          0.35,
+          0.35
+        ],
+        "dy": [
+          2.47,
+          2.47,
+          2.47
+        ],
+        "R_ratio": [
+          1.028,
+          1.028,
+          1.028
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          0.94,
+          0.94,
+          0.94
+        ],
+        "drift_px": 2.47,
+        "drift_in_shot_px": 0.0,
+        "ok": true
+      },
+      {
+        "id": "s13",
+        "name": "茶山·晨雾",
+        "arc": "mid",
+        "tone": "L",
+        "source": "sequence",
+        "dx": [
+          -0.0,
+          -0.08,
+          -0.01
+        ],
+        "dy": [
+          0.07,
+          0.08,
+          0.08
+        ],
+        "R_ratio": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          0.39,
+          0.39,
+          0.39
+        ],
+        "drift_px": 0.08,
+        "drift_in_shot_px": 0.01,
+        "ok": true
+      },
+      {
+        "id": "s14",
+        "name": "南岳衡山·祝融峰黎明",
+        "arc": "mid",
+        "tone": "D",
+        "source": "sequence",
+        "dx": [
+          -0.26,
+          -0.01,
+          -0.14
+        ],
+        "dy": [
+          1.14,
+          1.31,
+          1.41
+        ],
+        "R_ratio": [
+          1.013,
+          1.014,
+          1.014
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          0.81,
+          0.79,
+          0.79
+        ],
+        "drift_px": 1.41,
+        "drift_in_shot_px": 0.27,
+        "ok": true
+      },
+      {
+        "id": "s15",
+        "name": "株洲·高铁车头",
+        "arc": "steep",
+        "tone": "L",
+        "source": "still",
+        "dx": [
+          -0.09,
+          -0.09,
+          -0.09
+        ],
+        "dy": [
+          1.26,
+          1.26,
+          1.26
+        ],
+        "R_ratio": [
+          1.017,
+          1.017,
+          1.017
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          1.23,
+          1.23,
+          1.23
+        ],
+        "drift_px": 1.26,
+        "drift_in_shot_px": 0.0,
+        "ok": true
+      },
+      {
+        "id": "s16",
+        "name": "长沙·盾构刀盘",
+        "arc": "mid",
+        "tone": "D",
+        "source": "sequence",
+        "dx": [
+          0.11,
+          0.0,
+          0.03
+        ],
+        "dy": [
+          -0.04,
+          0.02,
+          -0.04
+        ],
+        "R_ratio": [
+          1.0,
+          1.001,
+          1.0
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          0.38,
+          0.28,
+          0.38
+        ],
+        "drift_px": 0.04,
+        "drift_in_shot_px": 0.06,
+        "ok": true
+      },
+      {
+        "id": "s17",
+        "name": "橘子洲·橘",
+        "arc": "steep",
+        "tone": "L",
+        "source": "still",
+        "dx": [
+          -0.02,
+          -0.02,
+          -0.02
+        ],
+        "dy": [
+          0.06,
+          0.06,
+          0.06
+        ],
+        "R_ratio": [
+          0.999,
+          0.999,
+          0.999
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          0.61,
+          0.61,
+          0.61
+        ],
+        "drift_px": 0.06,
+        "drift_in_shot_px": 0.0,
+        "ok": true
+      },
+      {
+        "id": "s18",
+        "name": "土家织锦·西兰卡普",
+        "arc": "flat",
+        "tone": "D",
+        "source": "sequence",
+        "dx": [
+          -0.02,
+          -0.12,
+          -0.05
+        ],
+        "dy": [
+          2.23,
+          2.23,
+          2.25
+        ],
+        "R_ratio": [
+          0.998,
+          0.999,
+          0.999
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          0.31,
+          0.29,
+          0.29
+        ],
+        "drift_px": 2.25,
+        "drift_in_shot_px": 0.02,
+        "ok": true
+      },
+      {
+        "id": "s19",
+        "name": "湘莲·荷叶露珠",
+        "arc": "mid",
+        "tone": "L",
+        "source": "still",
+        "dx": [
+          -0.01,
+          -0.01,
+          -0.01
+        ],
+        "dy": [
+          0.64,
+          0.64,
+          0.64
+        ],
+        "R_ratio": [
+          1.018,
+          1.018,
+          1.018
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          1.64,
+          1.64,
+          1.64
+        ],
+        "drift_px": 0.64,
+        "drift_in_shot_px": 0.0,
+        "ok": true
+      },
+      {
+        "id": "s20",
+        "name": "湘西苗鼓",
+        "arc": "mid",
+        "tone": "D",
+        "source": "still",
+        "dx": [
+          0.22,
+          0.22,
+          0.22
+        ],
+        "dy": [
+          0.92,
+          0.92,
+          0.92
+        ],
+        "R_ratio": [
+          1.023,
+          1.023,
+          1.023
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          0.96,
+          0.96,
+          0.96
+        ],
+        "drift_px": 0.92,
+        "drift_in_shot_px": 0.0,
+        "ok": true
+      },
+      {
+        "id": "s21",
+        "name": "洞庭江豚",
+        "arc": "mid",
+        "tone": "L",
+        "source": "sequence",
+        "dx": [
+          -0.52,
+          -0.51,
+          -0.52
+        ],
+        "dy": [
+          -0.36,
+          -0.35,
+          -0.36
+        ],
+        "R_ratio": [
+          0.996,
+          0.996,
+          0.996
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          0.18,
+          0.19,
+          0.2
+        ],
+        "drift_px": 0.36,
+        "drift_in_shot_px": 0.01,
+        "ok": true
+      },
+      {
+        "id": "s22",
+        "name": "安化黑茶·千两茶切片",
+        "arc": "mid",
+        "tone": "D",
+        "source": "still",
+        "dx": [
+          0.54,
+          0.54,
+          0.54
+        ],
+        "dy": [
+          0.97,
+          0.97,
+          0.97
+        ],
+        "R_ratio": [
+          1.024,
+          1.024,
+          1.024
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          1.09,
+          1.09,
+          1.09
+        ],
+        "drift_px": 0.97,
+        "drift_in_shot_px": 0.0,
+        "ok": true
+      },
+      {
+        "id": "s23",
+        "name": "浏阳烟花",
+        "arc": "steep",
+        "tone": "D",
+        "source": "sequence",
+        "dx": [
+          0.07,
+          0.3,
+          0.19
+        ],
+        "dy": [
+          0.99,
+          0.96,
+          0.93
+        ],
+        "R_ratio": [
+          0.998,
+          0.994,
+          0.994
+        ],
+        "coverage": [
+          0.991,
+          0.995,
+          0.995
+        ],
+        "rms_px": [
+          3.66,
+          3.78,
+          3.88
+        ],
+        "drift_px": 0.99,
+        "drift_in_shot_px": 0.06,
+        "ok": true
+      },
+      {
+        "id": "s24",
+        "name": "洞庭夜·回到湖上",
+        "arc": "flat",
+        "tone": "D",
+        "source": "sequence",
+        "dx": [
+          0.26,
+          -0.3,
+          0.18
+        ],
+        "dy": [
+          -0.52,
+          -0.53,
+          -0.55
+        ],
+        "R_ratio": [
+          1.011,
+          1.012,
+          1.01
+        ],
+        "coverage": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rms_px": [
+          0.76,
+          0.7,
+          0.76
+        ],
+        "drift_px": 0.55,
+        "drift_in_shot_px": 0.03,
+        "ok": true
+      }
+    ],
+    "film_mid_frame": {
+      "s01": {
+        "dx": 0.62,
+        "dy": -2.53,
+        "R_ratio": 0.994
+      },
+      "s02": {
+        "dx": 0.1,
+        "dy": -2.41,
+        "R_ratio": 1.005
+      },
+      "s03": {
+        "dx": 0.03,
+        "dy": -1.5,
+        "R_ratio": 0.998
+      },
+      "s04": {
+        "dx": 0.27,
+        "dy": -1.16,
+        "R_ratio": 0.999
+      },
+      "s05": {
+        "dx": 0.17,
+        "dy": 0.47,
+        "R_ratio": 0.997
+      },
+      "s06": {
+        "dx": -0.0,
+        "dy": -0.31,
+        "R_ratio": 0.999
+      },
+      "s07": {
+        "dx": -0.42,
+        "dy": -0.53,
+        "R_ratio": 1.0
+      }
+    }
+  },
+  "geometry": {
+    "rule": "x' = s*x + tx, y' = s*y + ty (one s per shot, no rotation, no shear, no per-axis scale)",
+    "aligned_plates": [
+      {
+        "id": "s06",
+        "scale": 0.9952,
+        "uniform": true,
+        "rotation": 0.0,
+        "upscale_flag": false
+      },
+      {
+        "id": "s11",
+        "scale": 0.9998,
+        "uniform": true,
+        "rotation": 0.0,
+        "upscale_flag": false
+      },
+      {
+        "id": "s15",
+        "scale": 1.0647,
+        "uniform": true,
+        "rotation": 0.0,
+        "upscale_flag": false
+      },
+      {
+        "id": "s17",
+        "scale": 0.9995,
+        "uniform": true,
+        "rotation": 0.0,
+        "upscale_flag": false
+      },
+      {
+        "id": "s08",
+        "scale": 1.1466,
+        "uniform": true,
+        "rotation": 0.0,
+        "upscale_flag": false
+      },
+      {
+        "id": "s12",
+        "scale": 1.1443,
+        "uniform": true,
+        "rotation": 0.0,
+        "upscale_flag": false
+      },
+      {
+        "id": "s16",
+        "scale": 1.0009,
+        "uniform": true,
+        "rotation": 0.0,
+        "upscale_flag": false
+      },
+      {
+        "id": "s19",
+        "scale": 1.0869,
+        "uniform": true,
+        "rotation": 0.0,
+        "upscale_flag": false
+      },
+      {
+        "id": "s20",
+        "scale": 1.0932,
+        "uniform": true,
+        "rotation": 0.0,
+        "upscale_flag": false
+      },
+      {
+        "id": "s22",
+        "scale": 1.1016,
+        "uniform": true,
+        "rotation": 0.0,
+        "upscale_flag": false
+      }
+    ],
+    "procedural_and_cg": "drawn / rendered directly in final coordinates (orthographic camera, 1 unit = 100 px, square pixels)"
+  },
+  "tone": [
+    {
+      "id": "s01",
+      "tone": "L",
+      "upper_luma": 0.893,
+      "measured": "L",
+      "ok": true
+    },
+    {
+      "id": "s02",
+      "tone": "D",
+      "upper_luma": 0.083,
+      "measured": "D",
+      "ok": true
+    },
+    {
+      "id": "s03",
+      "tone": "L",
+      "upper_luma": 0.771,
+      "measured": "L",
+      "ok": true
+    },
+    {
+      "id": "s04",
+      "tone": "D",
+      "upper_luma": 0.097,
+      "measured": "D",
+      "ok": true
+    },
+    {
+      "id": "s05",
+      "tone": "L",
+      "upper_luma": 0.896,
+      "measured": "L",
+      "ok": true
+    },
+    {
+      "id": "s06",
+      "tone": "D",
+      "upper_luma": 0.042,
+      "measured": "D",
+      "ok": true
+    },
+    {
+      "id": "s07",
+      "tone": "L",
+      "upper_luma": 0.898,
+      "measured": "L",
+      "ok": true
+    },
+    {
+      "id": "s08",
+      "tone": "D",
+      "upper_luma": 0.046,
+      "measured": "D",
+      "ok": true
+    },
+    {
+      "id": "s09",
+      "tone": "L",
+      "upper_luma": 0.71,
+      "measured": "L",
+      "ok": true
+    },
+    {
+      "id": "s10",
+      "tone": "D",
+      "upper_luma": 0.054,
+      "measured": "D",
+      "ok": true
+    },
+    {
+      "id": "s11",
+      "tone": "L",
+      "upper_luma": 0.903,
+      "measured": "L",
+      "ok": true
+    },
+    {
+      "id": "s12",
+      "tone": "D",
+      "upper_luma": 0.044,
+      "measured": "D",
+      "ok": true
+    },
+    {
+      "id": "s13",
+      "tone": "L",
+      "upper_luma": 0.9,
+      "measured": "L",
+      "ok": true
+    },
+    {
+      "id": "s14",
+      "tone": "D",
+      "upper_luma": 0.075,
+      "measured": "D",
+      "ok": true
+    },
+    {
+      "id": "s15",
+      "tone": "L",
+      "upper_luma": 0.919,
+      "measured": "L",
+      "ok": true
+    },
+    {
+      "id": "s16",
+      "tone": "D",
+      "upper_luma": 0.051,
+      "measured": "D",
+      "ok": true
+    },
+    {
+      "id": "s17",
+      "tone": "L",
+      "upper_luma": 0.899,
+      "measured": "L",
+      "ok": true
+    },
+    {
+      "id": "s18",
+      "tone": "D",
+      "upper_luma": 0.032,
+      "measured": "D",
+      "ok": true
+    },
+    {
+      "id": "s19",
+      "tone": "L",
+      "upper_luma": 0.91,
+      "measured": "L",
+      "ok": true
+    },
+    {
+      "id": "s20",
+      "tone": "D",
+      "upper_luma": 0.042,
+      "measured": "D",
+      "ok": true
+    },
+    {
+      "id": "s21",
+      "tone": "L",
+      "upper_luma": 0.888,
+      "measured": "L",
+      "ok": true
+    },
+    {
+      "id": "s22",
+      "tone": "D",
+      "upper_luma": 0.036,
+      "measured": "D",
+      "ok": true
+    },
+    {
+      "id": "s23",
+      "tone": "D",
+      "upper_luma": 0.027,
+      "measured": "D",
+      "ok": true
+    },
+    {
+      "id": "s24",
+      "tone": "D",
+      "upper_luma": 0.049,
+      "measured": "D",
+      "ok": true
+    }
+  ],
+  "upper_half_blank": [
+    {
+      "id": "s01",
+      "edge_energy_above_arc": 0.0045,
+      "ok": true
+    },
+    {
+      "id": "s02",
+      "edge_energy_above_arc": 0.0061,
+      "ok": true
+    },
+    {
+      "id": "s03",
+      "edge_energy_above_arc": 0.0064,
+      "ok": true
+    },
+    {
+      "id": "s04",
+      "edge_energy_above_arc": 0.0062,
+      "ok": true
+    },
+    {
+      "id": "s05",
+      "edge_energy_above_arc": 0.0045,
+      "ok": true
+    },
+    {
+      "id": "s06",
+      "edge_energy_above_arc": 0.0,
+      "ok": true
+    },
+    {
+      "id": "s07",
+      "edge_energy_above_arc": 0.0064,
+      "ok": true
+    },
+    {
+      "id": "s08",
+      "edge_energy_above_arc": 0.0,
+      "ok": true
+    },
+    {
+      "id": "s09",
+      "edge_energy_above_arc": 0.0088,
+      "ok": true
+    },
+    {
+      "id": "s10",
+      "edge_energy_above_arc": 0.0097,
+      "ok": true
+    },
+    {
+      "id": "s11",
+      "edge_energy_above_arc": 0.0003,
+      "ok": true
+    },
+    {
+      "id": "s12",
+      "edge_energy_above_arc": 0.0,
+      "ok": true
+    },
+    {
+      "id": "s13",
+      "edge_energy_above_arc": 0.0049,
+      "ok": true
+    },
+    {
+      "id": "s14",
+      "edge_energy_above_arc": 0.0071,
+      "ok": true
+    },
+    {
+      "id": "s15",
+      "edge_energy_above_arc": 0.0012,
+      "ok": true
+    },
+    {
+      "id": "s16",
+      "edge_energy_above_arc": 0.0,
+      "ok": true
+    },
+    {
+      "id": "s17",
+      "edge_energy_above_arc": 0.0,
+      "ok": true
+    },
+    {
+      "id": "s18",
+      "edge_energy_above_arc": 0.0053,
+      "ok": true
+    },
+    {
+      "id": "s19",
+      "edge_energy_above_arc": 0.0,
+      "ok": true
+    },
+    {
+      "id": "s20",
+      "edge_energy_above_arc": 0.0,
+      "ok": true
+    },
+    {
+      "id": "s21",
+      "edge_energy_above_arc": 0.0049,
+      "ok": true
+    },
+    {
+      "id": "s22",
+      "edge_energy_above_arc": 0.0,
+      "ok": true
+    },
+    {
+      "id": "s23",
+      "edge_energy_above_arc": 0.0061,
+      "ok": true
+    },
+    {
+      "id": "s24",
+      "edge_energy_above_arc": 0.006,
+      "ok": true
+    }
+  ],
+  "type": {
+    "fonts": {
+      "cjk": "NotoSerifSC-subset.ttf",
+      "latin": "CormorantGaramond-VF.ttf"
+    },
+    "weight_cjk": 600,
+    "sequence": [
+      {
+        "word": "大湖",
+        "px": 132,
+        "first_shot": "s08",
+        "baseline_y": 467.9,
+        "min_gap_to_arc_px": 67.5
+      },
+      {
+        "word": "以南",
+        "px": 236,
+        "first_shot": "s13",
+        "baseline_y": 462.2,
+        "min_gap_to_arc_px": 64.7
+      },
+      {
+        "word": "万物生长",
+        "px": 316,
+        "first_shot": "s17",
+        "baseline_y": 457.8,
+        "min_gap_to_arc_px": 66.0
+      },
+      {
+        "word": "湖南",
+        "px": 400,
+        "first_shot": "title",
+        "baseline_y": 453.2,
+        "min_gap_to_arc_px": 58.8
+      }
+    ],
+    "sizes_only_grow": true,
+    "signature": "Noto Serif SC 46 px + Cormorant Garamond 23 px caps + code-drawn seal, on from the return note"
+  },
+  "audio": {
+    "duration_s": 20.011,
+    "lufs": -14.1,
+    "peak_dbfs": -1.35,
+    "rms_before_drop_db": -8.2,
+    "rms_after_drop_db": -24.0,
+    "drop_db": 15.8
+  },
+  "licence": {
+    "in_film": [
+      {
+        "file": "assets/fonts/NotoSerifSC-subset.ttf",
+        "origin": "Google Fonts (Noto Serif SC / Cormorant Garamond)",
+        "licence": "SIL Open Font License 1.1"
+      },
+      {
+        "file": "assets/fonts/CormorantGaramond-VF.ttf",
+        "origin": "Google Fonts (Noto Serif SC / Cormorant Garamond)",
+        "licence": "SIL Open Font License 1.1"
+      },
+      {
+        "file": "assets/aligned/s01",
+        "origin": "procedural, this repository (shots/*.py)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s02",
+        "origin": "procedural, this repository (shots/*.py)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s03",
+        "origin": "procedural, this repository (shots/*.py)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s04",
+        "origin": "procedural, this repository (shots/*.py)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s05",
+        "origin": "procedural, this repository (shots/*.py)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s06",
+        "origin": "Blender Cycles render of scenes in shots/blender (original geometry and textures)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s07",
+        "origin": "procedural, this repository (shots/*.py)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s08",
+        "origin": "Blender Cycles render of scenes in shots/blender (original geometry and textures)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s09",
+        "origin": "procedural, this repository (shots/*.py)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s10",
+        "origin": "procedural, this repository (shots/*.py)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s11",
+        "origin": "Blender Cycles render of scenes in shots/blender (original geometry and textures)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s12",
+        "origin": "Blender Cycles render of scenes in shots/blender (original geometry and textures)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s13",
+        "origin": "procedural, this repository (shots/*.py)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s14",
+        "origin": "procedural, this repository (shots/*.py)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s15",
+        "origin": "Blender Cycles render of scenes in shots/blender (original geometry and textures)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s16",
+        "origin": "Blender Cycles render of scenes in shots/blender (original geometry and textures)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s17",
+        "origin": "Blender Cycles render of scenes in shots/blender (original geometry and textures)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s18",
+        "origin": "procedural, this repository (shots/*.py)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s19",
+        "origin": "Blender Cycles render of scenes in shots/blender (original geometry and textures)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s20",
+        "origin": "Blender Cycles render of scenes in shots/blender (original geometry and textures)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s21",
+        "origin": "procedural, this repository (shots/*.py)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s22",
+        "origin": "Blender Cycles render of scenes in shots/blender (original geometry and textures)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s23",
+        "origin": "procedural, this repository (shots/*.py)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "assets/aligned/s24",
+        "origin": "procedural, this repository (shots/*.py)",
+        "licence": "original work of this project"
+      },
+      {
+        "file": "audio/score.wav",
+        "origin": "synthesised in audio/score.py (no samples)",
+        "licence": "original work of this project"
+      }
+    ],
+    "reference_only_not_in_film": "assets/raw/web/* (public-domain / CC0 / CC BY scans, see assets/raw/web_manifest.json) - studied for brushwork and map style; none appears in the picture",
+    "not_used": "no footage, music, logo, copy or typeface of the reference launch film"
+  },
+  "missing_plates": [],
+  "hard_fails": [],
+  "pass": true
+}

@@ -12,6 +12,7 @@ All type and the seal are drawn here, on top, by lib/typeset.py.
   python3 render.py --final         # only final.mp4
   python3 render.py --preview       # only preview.mp4
   python3 render.py --sheet         # qa/review_sheet.jpg: one frame per shot, with type
+  python3 render.py --remux         # after re-synthesising the score: swap the audio, keep the encoded picture
 """
 from __future__ import annotations
 import argparse, subprocess, sys
@@ -212,10 +213,27 @@ def open_encoder(path, crf):
     return subprocess.Popen(cmd, stdin=subprocess.PIPE)
 
 
+def remux():
+    aud = audio_path()
+    for name in ("final.mp4", "preview.mp4"):
+        src = ROOT / name
+        if not (src.exists() and aud):
+            continue
+        tmp = src.with_suffix(".remux.mp4")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-i", str(aud), "-map", "0:v:0", "-map", "1:a:0",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-t", f"{TL['frames'] / FPS:.3f}",
+                        "-movflags", "+faststart", str(tmp)], check=True)
+        tmp.replace(src)
+        print("remuxed", name)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--final", action="store_true"); ap.add_argument("--preview", action="store_true"); ap.add_argument("--sheet", action="store_true")
+    ap.add_argument("--remux", action="store_true", help="only swap in the current score; the picture is copied, not re-encoded")
     a = ap.parse_args()
+    if a.remux:
+        remux(); return
     do_final = a.final or not (a.preview or a.sheet); do_prev = a.preview or not (a.final or a.sheet)
     shots = TL["shots"]
     report = []

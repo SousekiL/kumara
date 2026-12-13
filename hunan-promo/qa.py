@@ -32,7 +32,7 @@ import render
 
 TL = read_json(ROOT / "timeline.json")
 SHOTS = TL["shots"]
-CUTS = [c["frame"] if isinstance(c, dict) else c for c in TL["cuts"]]
+CUTS = [f for f in (c["frame"] if isinstance(c, dict) else c for c in TL["cuts"]) if f > 0]   # frame 0 is the film start, not a cut
 TOL_ARC = 3.0
 
 

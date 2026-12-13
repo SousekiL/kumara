@@ -186,7 +186,7 @@ def render():
     air_gate = np.clip((tt - T_DROP) / 0.015, 0, 1)
     mid, side = air.mean(1), (air[:, 0] - air[:, 1]) / 2
     air = np.stack([mid + 1.8 * side, mid - 1.8 * side], 1)            # widen the tail
-    out = pre * cut[:, None] + air * air_gate[:, None] * 0.9
+    out = pre * cut[:, None] + air * air_gate[:, None] * 0.45                 # tail 6 dB under the old mix: the stop has to read as a cliff
 
     # ---- return: one low D, then the cell once, slowly
     r = Mix()

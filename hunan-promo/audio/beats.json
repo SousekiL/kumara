@@ -135,10 +135,10 @@
   ],
   "stats": {
     "lufs": -14.0,
-    "peak_dbfs": -1.75,
-    "pre_drop_rms_db": -9.9,
-    "air_rms_db": -25.97,
-    "drop_contrast_db": 16.07
+    "peak_dbfs": -1.7,
+    "pre_drop_rms_db": -9.85,
+    "air_rms_db": -31.9,
+    "drop_contrast_db": 22.05
   },
   "beats": [
     {
