@@ -1,0 +1,19 @@
+# Everything below is rebuilt by the pipeline (see README "Rebuild"), so only the recipe is versioned.
+__pycache__/
+
+# frames and renders
+assets/aligned/
+assets/raw/*
+!assets/raw/web_manifest.json
+!assets/raw/README.md
+assets/textures/
+assets/video/
+assets/plates/
+
+# the full 25 MB Chinese variable font: tools/fetch_fonts.py downloads it; the committed subset is enough to render
+assets/fonts/NotoSerifSC-VF.ttf
+
+# look-development scratch
+qa/blender_draft/
+qa/lookdev/
+qa/blender_logs/

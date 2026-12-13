@@ -1,0 +1,65 @@
+{
+  "model": "Seedance 2.x image-to-video, 16:9, shortest duration (4-5 s), first frame = assets/aligned/<id>.png",
+  "naming": {
+    "first_frame": "assets/aligned/<id>.png (1920x1080, crest already on the line)",
+    "clip": "assets/video/<id>.mp4 (any fps; render.py conforms to 24 fps and picks the in-point from timeline.json)"
+  },
+  "rule": "Only shots whose subject really moves on its own (mist, fire, wind, water) go to Seedance.",
+  "shots": [
+    {
+      "id": "s01",
+      "name": "洞庭晨雾·渔舟",
+      "first_frame": "assets/aligned/s01.png",
+      "slot_frames": 48,
+      "slot_seconds": 2.0,
+      "generate_seconds": 4,
+      "prompt_zh": "摄影机完全锁死在三脚架上，零推拉、零摇移、零旋转、零晃动；画面正中那道弧线一个像素都不能偏移，上半幅保持干净不新增任何物体。只让这一处运动：薄雾贴着湖面缓慢向右平移，小渔舟沿水平线匀速向右滑行约一个船身，水面碎光轻微闪烁。保留首帧的全部细节，不要切镜，不要文字。",
+      "prompt_en": "Fixed static camera locked on a tripod: zero zoom, zero pan, zero rotation, zero shake, no cut. Keep the curved horizon boundary at exactly the same pixel position for the whole clip and keep the upper half clean. Only this moves: the thin mist drifts slowly to the right along the lake surface, the small sampan glides steadily right along the horizon by about one boat length, small glints flicker on the water. Keep every detail of the first frame. No text.",
+      "out": "assets/video/s01.mp4"
+    },
+    {
+      "id": "s02",
+      "name": "天门洞·吐雾",
+      "first_frame": "assets/aligned/s02.png",
+      "slot_frames": 36,
+      "slot_seconds": 1.5,
+      "generate_seconds": 4,
+      "prompt_zh": "摄影机完全锁死在三脚架上，零推拉、零摇移、零旋转、零晃动；画面正中那道弧线一个像素都不能偏移，上半幅保持干净不新增任何物体。只让这一处运动：云雾从洞内缓缓向右上方翻涌流出，岩壁完全不动，洞内亮度轻微起伏。保留首帧的全部细节，不要切镜，不要文字。",
+      "prompt_en": "Fixed static camera locked on a tripod: zero zoom, zero pan, zero rotation, zero shake, no cut. Keep the curved horizon boundary at exactly the same pixel position for the whole clip and keep the upper half clean. Only this moves: the mist inside the rock arch billows slowly out towards the upper right; the rock itself never moves; the brightness inside the arch breathes slightly. Keep every detail of the first frame. No text.",
+      "out": "assets/video/s02.mp4"
+    },
+    {
+      "id": "s05",
+      "name": "稻穗·微距",
+      "first_frame": "assets/aligned/s05.png",
+      "slot_frames": 24,
+      "slot_seconds": 1.0,
+      "generate_seconds": 4,
+      "prompt_zh": "摄影机完全锁死在三脚架上，零推拉、零摇移、零旋转、零晃动；画面正中那道弧线一个像素都不能偏移，上半幅保持干净不新增任何物体。只让这一处运动：稻穗在微风里整体向右轻轻摆动再回正，谷粒和芒尖细微颤动，背景保持纯净。保留首帧的全部细节，不要切镜，不要文字。",
+      "prompt_en": "Fixed static camera locked on a tripod: zero zoom, zero pan, zero rotation, zero shake, no cut. Keep the curved horizon boundary at exactly the same pixel position for the whole clip and keep the upper half clean. Only this moves: the whole rice ear sways gently to the right in a light breeze and settles back, grains and awns tremble slightly, the background stays clean. Keep every detail of the first frame. No text.",
+      "out": "assets/video/s05.mp4"
+    },
+    {
+      "id": "s10",
+      "name": "铜官窑·窑火",
+      "first_frame": "assets/aligned/s10.png",
+      "slot_frames": 12,
+      "slot_seconds": 0.5,
+      "generate_seconds": 4,
+      "prompt_zh": "摄影机完全锁死在三脚架上，零推拉、零摇移、零旋转、零晃动；画面正中那道弧线一个像素都不能偏移，上半幅保持干净不新增任何物体。只让这一处运动：窑内火舌持续向右上方翻卷，零星火星上飘，砖拱纹丝不动，不要新增烟雾遮挡砖拱。保留首帧的全部细节，不要切镜，不要文字。",
+      "prompt_en": "Fixed static camera locked on a tripod: zero zoom, zero pan, zero rotation, zero shake, no cut. Keep the curved horizon boundary at exactly the same pixel position for the whole clip and keep the upper half clean. Only this moves: flames inside the kiln keep curling up to the right, a few sparks drift upward, the brick arch stays perfectly still, no smoke covers the arch. Keep every detail of the first frame. No text.",
+      "out": "assets/video/s10.mp4"
+    },
+    {
+      "id": "s24",
+      "name": "洞庭夜·回到湖上",
+      "first_frame": "assets/aligned/s24.png",
+      "slot_frames": 96,
+      "slot_seconds": 4.0,
+      "generate_seconds": 4,
+      "prompt_zh": "摄影机完全锁死在三脚架上，零推拉、零摇移、零旋转、零晃动；画面正中那道弧线一个像素都不能偏移，上半幅保持干净不新增任何物体。只让这一处运动：最后的金色余烬缓缓落向水平线并熄灭，水面倒影轻微晃动，随后一圈涟漪自画面中央缓缓散开。保留首帧的全部细节，不要切镜，不要文字。",
+      "prompt_en": "Fixed static camera locked on a tripod: zero zoom, zero pan, zero rotation, zero shake, no cut. Keep the curved horizon boundary at exactly the same pixel position for the whole clip and keep the upper half clean. Only this moves: the last golden embers fall slowly towards the horizon and die out, reflections on the water shimmer slightly, then one ripple ring spreads slowly from the centre of the frame. Keep every detail of the first frame. No text.",
+      "out": "assets/video/s24.mp4"
+    }
+  ]
+}

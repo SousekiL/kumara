@@ -1,0 +1,473 @@
+{
+  "bpm": 120,
+  "fps": 24,
+  "frames_per_beat": 12,
+  "duration": 20.0,
+  "drop_time": 16.0,
+  "return_time": 17.5,
+  "cut_beats": [
+    0.0,
+    4.0,
+    7.0,
+    10.0,
+    12.0,
+    14.0,
+    16.0,
+    18.0,
+    19.5,
+    21.0,
+    22.0,
+    23.0,
+    24.0,
+    25.0,
+    26.0,
+    27.0,
+    28.0,
+    28.5,
+    29.0,
+    29.5,
+    30.0,
+    30.5,
+    31.0,
+    32.0
+  ],
+  "cut_times": [
+    0.0,
+    2.0,
+    3.5,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    9.75,
+    10.5,
+    11.0,
+    11.5,
+    12.0,
+    12.5,
+    13.0,
+    13.5,
+    14.0,
+    14.25,
+    14.5,
+    14.75,
+    15.0,
+    15.25,
+    15.5,
+    16.0
+  ],
+  "cut_frames": [
+    0,
+    48,
+    84,
+    120,
+    144,
+    168,
+    192,
+    216,
+    234,
+    252,
+    264,
+    276,
+    288,
+    300,
+    312,
+    324,
+    336,
+    342,
+    348,
+    354,
+    360,
+    366,
+    372,
+    384
+  ],
+  "sections": [
+    {
+      "name": "A 水·远",
+      "beats": [
+        0,
+        16
+      ],
+      "density": "一拍一音"
+    },
+    {
+      "name": "B 器",
+      "beats": [
+        16,
+        22
+      ],
+      "density": "八分音符"
+    },
+    {
+      "name": "C 大湖/以南",
+      "beats": [
+        22,
+        28
+      ],
+      "density": "十六分音符 + 每拍一鼓"
+    },
+    {
+      "name": "D 万物生长",
+      "beats": [
+        28,
+        32
+      ],
+      "density": "高八度 + 每半拍一鼓 + 滚奏"
+    },
+    {
+      "name": "骤停留白",
+      "beats": [
+        32,
+        35
+      ],
+      "density": "只剩高通混响尾"
+    },
+    {
+      "name": "回归",
+      "beats": [
+        35,
+        40
+      ],
+      "density": "低音 D + 三音动机一遍"
+    }
+  ],
+  "stats": {
+    "lufs": -14.0,
+    "peak_dbfs": -1.75,
+    "pre_drop_rms_db": -9.9,
+    "air_rms_db": -25.97,
+    "drop_contrast_db": 16.07
+  },
+  "beats": [
+    {
+      "beat": 0,
+      "time": 0.0,
+      "frame": 0,
+      "bar": 1,
+      "beat_in_bar": 1,
+      "cut": true
+    },
+    {
+      "beat": 1,
+      "time": 0.5,
+      "frame": 12,
+      "bar": 1,
+      "beat_in_bar": 2,
+      "cut": false
+    },
+    {
+      "beat": 2,
+      "time": 1.0,
+      "frame": 24,
+      "bar": 1,
+      "beat_in_bar": 3,
+      "cut": false
+    },
+    {
+      "beat": 3,
+      "time": 1.5,
+      "frame": 36,
+      "bar": 1,
+      "beat_in_bar": 4,
+      "cut": false
+    },
+    {
+      "beat": 4,
+      "time": 2.0,
+      "frame": 48,
+      "bar": 2,
+      "beat_in_bar": 1,
+      "cut": true
+    },
+    {
+      "beat": 5,
+      "time": 2.5,
+      "frame": 60,
+      "bar": 2,
+      "beat_in_bar": 2,
+      "cut": false
+    },
+    {
+      "beat": 6,
+      "time": 3.0,
+      "frame": 72,
+      "bar": 2,
+      "beat_in_bar": 3,
+      "cut": false
+    },
+    {
+      "beat": 7,
+      "time": 3.5,
+      "frame": 84,
+      "bar": 2,
+      "beat_in_bar": 4,
+      "cut": true
+    },
+    {
+      "beat": 8,
+      "time": 4.0,
+      "frame": 96,
+      "bar": 3,
+      "beat_in_bar": 1,
+      "cut": false
+    },
+    {
+      "beat": 9,
+      "time": 4.5,
+      "frame": 108,
+      "bar": 3,
+      "beat_in_bar": 2,
+      "cut": false
+    },
+    {
+      "beat": 10,
+      "time": 5.0,
+      "frame": 120,
+      "bar": 3,
+      "beat_in_bar": 3,
+      "cut": true
+    },
+    {
+      "beat": 11,
+      "time": 5.5,
+      "frame": 132,
+      "bar": 3,
+      "beat_in_bar": 4,
+      "cut": false
+    },
+    {
+      "beat": 12,
+      "time": 6.0,
+      "frame": 144,
+      "bar": 4,
+      "beat_in_bar": 1,
+      "cut": true
+    },
+    {
+      "beat": 13,
+      "time": 6.5,
+      "frame": 156,
+      "bar": 4,
+      "beat_in_bar": 2,
+      "cut": false
+    },
+    {
+      "beat": 14,
+      "time": 7.0,
+      "frame": 168,
+      "bar": 4,
+      "beat_in_bar": 3,
+      "cut": true
+    },
+    {
+      "beat": 15,
+      "time": 7.5,
+      "frame": 180,
+      "bar": 4,
+      "beat_in_bar": 4,
+      "cut": false
+    },
+    {
+      "beat": 16,
+      "time": 8.0,
+      "frame": 192,
+      "bar": 5,
+      "beat_in_bar": 1,
+      "cut": true
+    },
+    {
+      "beat": 17,
+      "time": 8.5,
+      "frame": 204,
+      "bar": 5,
+      "beat_in_bar": 2,
+      "cut": false
+    },
+    {
+      "beat": 18,
+      "time": 9.0,
+      "frame": 216,
+      "bar": 5,
+      "beat_in_bar": 3,
+      "cut": true
+    },
+    {
+      "beat": 19,
+      "time": 9.5,
+      "frame": 228,
+      "bar": 5,
+      "beat_in_bar": 4,
+      "cut": false
+    },
+    {
+      "beat": 20,
+      "time": 10.0,
+      "frame": 240,
+      "bar": 6,
+      "beat_in_bar": 1,
+      "cut": false
+    },
+    {
+      "beat": 21,
+      "time": 10.5,
+      "frame": 252,
+      "bar": 6,
+      "beat_in_bar": 2,
+      "cut": true
+    },
+    {
+      "beat": 22,
+      "time": 11.0,
+      "frame": 264,
+      "bar": 6,
+      "beat_in_bar": 3,
+      "cut": true
+    },
+    {
+      "beat": 23,
+      "time": 11.5,
+      "frame": 276,
+      "bar": 6,
+      "beat_in_bar": 4,
+      "cut": true
+    },
+    {
+      "beat": 24,
+      "time": 12.0,
+      "frame": 288,
+      "bar": 7,
+      "beat_in_bar": 1,
+      "cut": true
+    },
+    {
+      "beat": 25,
+      "time": 12.5,
+      "frame": 300,
+      "bar": 7,
+      "beat_in_bar": 2,
+      "cut": true
+    },
+    {
+      "beat": 26,
+      "time": 13.0,
+      "frame": 312,
+      "bar": 7,
+      "beat_in_bar": 3,
+      "cut": true
+    },
+    {
+      "beat": 27,
+      "time": 13.5,
+      "frame": 324,
+      "bar": 7,
+      "beat_in_bar": 4,
+      "cut": true
+    },
+    {
+      "beat": 28,
+      "time": 14.0,
+      "frame": 336,
+      "bar": 8,
+      "beat_in_bar": 1,
+      "cut": true
+    },
+    {
+      "beat": 29,
+      "time": 14.5,
+      "frame": 348,
+      "bar": 8,
+      "beat_in_bar": 2,
+      "cut": true
+    },
+    {
+      "beat": 30,
+      "time": 15.0,
+      "frame": 360,
+      "bar": 8,
+      "beat_in_bar": 3,
+      "cut": true
+    },
+    {
+      "beat": 31,
+      "time": 15.5,
+      "frame": 372,
+      "bar": 8,
+      "beat_in_bar": 4,
+      "cut": true
+    },
+    {
+      "beat": 32,
+      "time": 16.0,
+      "frame": 384,
+      "bar": 9,
+      "beat_in_bar": 1,
+      "cut": true
+    },
+    {
+      "beat": 33,
+      "time": 16.5,
+      "frame": 396,
+      "bar": 9,
+      "beat_in_bar": 2,
+      "cut": false
+    },
+    {
+      "beat": 34,
+      "time": 17.0,
+      "frame": 408,
+      "bar": 9,
+      "beat_in_bar": 3,
+      "cut": false
+    },
+    {
+      "beat": 35,
+      "time": 17.5,
+      "frame": 420,
+      "bar": 9,
+      "beat_in_bar": 4,
+      "cut": false
+    },
+    {
+      "beat": 36,
+      "time": 18.0,
+      "frame": 432,
+      "bar": 10,
+      "beat_in_bar": 1,
+      "cut": false
+    },
+    {
+      "beat": 37,
+      "time": 18.5,
+      "frame": 444,
+      "bar": 10,
+      "beat_in_bar": 2,
+      "cut": false
+    },
+    {
+      "beat": 38,
+      "time": 19.0,
+      "frame": 456,
+      "bar": 10,
+      "beat_in_bar": 3,
+      "cut": false
+    },
+    {
+      "beat": 39,
+      "time": 19.5,
+      "frame": 468,
+      "bar": 10,
+      "beat_in_bar": 4,
+      "cut": false
+    },
+    {
+      "beat": 40,
+      "time": 20.0,
+      "frame": 480,
+      "bar": 11,
+      "beat_in_bar": 1,
+      "cut": false
+    }
+  ]
+}

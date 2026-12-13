@@ -1,0 +1,275 @@
+{
+  "model": "gpt-image (codex) / Seedream — 16:9, >= 2048x1152 preferred; 1536x1024 is cropped to 16:9 by align.py",
+  "naming": {
+    "still": "assets/raw/<id>.png (extra candidates: <id>_a.png, <id>_b.png - only <id>.png is used)",
+    "guide": "geometry_guides/arc-<flat|mid|steep>-2048x1152.png (upload as layout reference when the tool accepts one)",
+    "after": "python3 align.py  -> assets/aligned/<id>.png + contact_sheet.jpg"
+  },
+  "negative": "no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image",
+  "shots": [
+    {
+      "id": "s01",
+      "name": "洞庭晨雾·渔舟",
+      "route": "ai_video",
+      "arc": "flat",
+      "guide": "geometry_guides/arc-flat-2048x1152.png",
+      "needed_for_paid_upgrade": true,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with the vast calm surface of Dongting Lake at dawn, pale celadon-grey water with long soft horizontal ripples, a thin band of mist lying on the horizon, one tiny wooden fishing sampan with a standing fisherman silhouetted on the horizon line at the left third. Replace the light-grey upper region with an empty luminous silk-ivory dawn sky with a faint warm blush low on the right, no clouds. Photorealistic documentary photograph, natural light, fine detail. Colour palette: #EFE7D6, #D5DDD6, #9DB8B2, #F0D9C2. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a very gentle, almost flat convex curve (like the horizon of a huge lake): at the left and right image edges it sits only about 6% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: the vast calm surface of Dongting Lake at dawn, pale celadon-grey water with long soft horizontal ripples, a thin band of mist lying on the horizon, one tiny wooden fishing sampan with a standing fisherman silhouetted on the horizon line at the left third. Above the curve: an empty luminous silk-ivory dawn sky with a faint warm blush low on the right, no clouds. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Photorealistic documentary photograph, natural light, fine detail. Colour palette: #EFE7D6, #D5DDD6, #9DB8B2, #F0D9C2. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s01.png"
+    },
+    {
+      "id": "s02",
+      "name": "天门洞·吐雾",
+      "route": "ai_video",
+      "arc": "steep",
+      "guide": "geometry_guides/arc-steep-2048x1152.png",
+      "needed_for_paid_upgrade": true,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. One large subject fills the whole 16:9 frame. Render the light-grey upper region as the dark wet limestone cliff that forms the roof of the natural arch, near-black with subtle vertical streaks and a few tufts of vegetation hanging at the rim. Render the dark-grey lower region as the luminous opening of Tianmen Cave, the giant natural rock arch of Tianmen Mountain in Zhangjiajie: bright pearl-white mist and pale sky glowing inside the arch, faint layered blue ridges far below. The curve is an internal structural boundary of the subject. Photorealistic documentary photograph, natural light, fine detail. Colour palette: #14181B, #22292B, #DCE6E4, #9FB6B8. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a pronounced convex dome (like the top of a fruit in macro): at the left and right image edges it sits about 28% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: the luminous opening of Tianmen Cave, the giant natural rock arch of Tianmen Mountain in Zhangjiajie: bright pearl-white mist and pale sky glowing inside the arch, faint layered blue ridges far below. Above the curve: the dark wet limestone cliff that forms the roof of the natural arch, near-black with subtle vertical streaks and a few tufts of vegetation hanging at the rim. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Photorealistic documentary photograph, natural light, fine detail. Colour palette: #14181B, #22292B, #DCE6E4, #9FB6B8. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s02.png"
+    },
+    {
+      "id": "s03",
+      "name": "《潇湘图》·墨色洇开",
+      "route": "ai_still",
+      "arc": "mid",
+      "guide": "geometry_guides/arc-mid-2048x1152.png",
+      "needed_for_paid_upgrade": true,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with a single soft rounded hill from a tenth-century Chinese ink landscape handscroll in the manner of Dong Yuan's Xiao and Xiang Rivers: wet blue-grey ink washes, rows of small horizontal ink dots along the ridge, mist bands across the foot of the hill, painted on aged tan silk with visible weave. Replace the light-grey upper region with bare aged tan silk, slightly mottled, no seals, no inscriptions. Looks like a museum scan of a real handscroll, flat even lighting, no modern elements. Colour palette: #D9C8A2, #B9A77E, #3B4A4D, #1E2A2C. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a broad convex arc (like the crest of a hill): at the left and right image edges it sits about 15% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: a single soft rounded hill from a tenth-century Chinese ink landscape handscroll in the manner of Dong Yuan's Xiao and Xiang Rivers: wet blue-grey ink washes, rows of small horizontal ink dots along the ridge, mist bands across the foot of the hill, painted on aged tan silk with visible weave. Above the curve: bare aged tan silk, slightly mottled, no seals, no inscriptions. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Looks like a museum scan of a real handscroll, flat even lighting, no modern elements. Colour palette: #D9C8A2, #B9A77E, #3B4A4D, #1E2A2C. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s03.png"
+    },
+    {
+      "id": "s04",
+      "name": "紫鹊界梯田·蓝调水镜",
+      "route": "ai_still",
+      "arc": "mid",
+      "guide": "geometry_guides/arc-mid-2048x1152.png",
+      "needed_for_paid_upgrade": true,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with the flooded rice terraces of Ziquejie in Xinhua, Hunan at blue hour, seen from low: a rounded hill whose stacked terrace paddies are mirrors of silver-blue water separated by thin dark earthen bunds that follow the contours of the hill. Replace the light-grey upper region with an empty deep navy blue-hour sky, perfectly smooth gradient, no clouds, no stars. Photorealistic documentary photograph, natural light, fine detail. Colour palette: #0E1A26, #1F3440, #6FA3B0, #E9C7A0. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a broad convex arc (like the crest of a hill): at the left and right image edges it sits about 15% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: the flooded rice terraces of Ziquejie in Xinhua, Hunan at blue hour, seen from low: a rounded hill whose stacked terrace paddies are mirrors of silver-blue water separated by thin dark earthen bunds that follow the contours of the hill. Above the curve: an empty deep navy blue-hour sky, perfectly smooth gradient, no clouds, no stars. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Photorealistic documentary photograph, natural light, fine detail. Colour palette: #0E1A26, #1F3440, #6FA3B0, #E9C7A0. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s04.png"
+    },
+    {
+      "id": "s05",
+      "name": "稻穗·微距",
+      "route": "ai_video",
+      "arc": "steep",
+      "guide": "geometry_guides/arc-steep-2048x1152.png",
+      "needed_for_paid_upgrade": true,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with an extreme macro of a heavy ripe golden rice panicle bowed into a smooth arch, cropped so close that its curved back forms the horizon and dense golden grains with fine awns hang below it filling the lower half. Replace the light-grey upper region with a clean pale ivory sky, softly out of focus, nothing else. Photorealistic macro photograph, shallow depth of field kept behind the subject, crisp texture along the curve. Colour palette: #EFE9D8, #E3E7DA, #C9A04A, #8A6A24. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a pronounced convex dome (like the top of a fruit in macro): at the left and right image edges it sits about 28% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: an extreme macro of a heavy ripe golden rice panicle bowed into a smooth arch, cropped so close that its curved back forms the horizon and dense golden grains with fine awns hang below it filling the lower half. Above the curve: a clean pale ivory sky, softly out of focus, nothing else. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Photorealistic macro photograph, shallow depth of field kept behind the subject, crisp texture along the curve. Colour palette: #EFE9D8, #E3E7DA, #C9A04A, #8A6A24. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s05.png"
+    },
+    {
+      "id": "s06",
+      "name": "辣椒·晒秋",
+      "route": "blender",
+      "arc": "steep",
+      "guide": "geometry_guides/arc-steep-2048x1152.png",
+      "needed_for_paid_upgrade": false,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with a heaped mound of glossy sun-dried red chili peppers, macro, each pepper curved and wrinkled with a small dry green stem, the top of the mound forming a smooth dome. Replace the light-grey upper region with a pure near-black lacquer background. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #0D0A09, #7A0F0B, #C8321E, #F06A3A. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a pronounced convex dome (like the top of a fruit in macro): at the left and right image edges it sits about 28% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: a heaped mound of glossy sun-dried red chili peppers, macro, each pepper curved and wrinkled with a small dry green stem, the top of the mound forming a smooth dome. Above the curve: a pure near-black lacquer background. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #0D0A09, #7A0F0B, #C8321E, #F06A3A. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s06.png"
+    },
+    {
+      "id": "s07",
+      "name": "湘绣·丝线",
+      "route": "code",
+      "arc": "mid",
+      "guide": "geometry_guides/arc-mid-2048x1152.png",
+      "needed_for_paid_upgrade": false,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with an extreme macro of Xiang embroidery: thousands of fine glossy silk threads laid side by side in a radiating fan, colour graduating from cinnabar red through orange to rice gold, the stitched edge forming a smooth dome on the cloth. Replace the light-grey upper region with plain ivory silk ground fabric with a fine visible weave. Clean, precise, graphic. Colour palette: #EFE7D6, #C8321E, #E8742A, #C9A04A. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a broad convex arc (like the crest of a hill): at the left and right image edges it sits about 15% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: an extreme macro of Xiang embroidery: thousands of fine glossy silk threads laid side by side in a radiating fan, colour graduating from cinnabar red through orange to rice gold, the stitched edge forming a smooth dome on the cloth. Above the curve: plain ivory silk ground fabric with a fine visible weave. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Clean, precise, graphic. Colour palette: #EFE7D6, #C8321E, #E8742A, #C9A04A. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s07.png"
+    },
+    {
+      "id": "s08",
+      "name": "马王堆·云纹漆盘",
+      "route": "blender",
+      "arc": "mid",
+      "guide": "geometry_guides/arc-mid-2048x1152.png",
+      "needed_for_paid_upgrade": false,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with a Western Han dynasty black lacquer dish in the style of the Mawangdui finds, seen from a low angle so its far rim forms the horizon: glossy black lacquer painted with flowing cinnabar-red and grey-green cloud scrolls and concentric bands. Replace the light-grey upper region with a deep lacquer-black background. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #0E0B0A, #1A1412, #C8321E, #8E9A82. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a broad convex arc (like the crest of a hill): at the left and right image edges it sits about 15% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: a Western Han dynasty black lacquer dish in the style of the Mawangdui finds, seen from a low angle so its far rim forms the horizon: glossy black lacquer painted with flowing cinnabar-red and grey-green cloud scrolls and concentric bands. Above the curve: a deep lacquer-black background. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #0E0B0A, #1A1412, #C8321E, #8E9A82. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s08.png"
+    },
+    {
+      "id": "s09",
+      "name": "帛书地形图·九嶷山",
+      "route": "code",
+      "arc": "mid",
+      "guide": "geometry_guides/arc-mid-2048x1152.png",
+      "needed_for_paid_upgrade": false,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with an ancient Chinese map drawn in ink on tan silk in the manner of the Mawangdui topographic map: a mountain rendered as nested scalloped arcs, rivers as tapering ink lines flowing away from it, small square and round settlement symbols, a few cinnabar dots. Replace the light-grey upper region with bare tan silk with faint fold lines. Looks like a museum scan of a real ancient manuscript on silk, flat even lighting. Colour palette: #CDB98C, #B7A273, #2A211B, #C8321E. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a broad convex arc (like the crest of a hill): at the left and right image edges it sits about 15% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: an ancient Chinese map drawn in ink on tan silk in the manner of the Mawangdui topographic map: a mountain rendered as nested scalloped arcs, rivers as tapering ink lines flowing away from it, small square and round settlement symbols, a few cinnabar dots. Above the curve: bare tan silk with faint fold lines. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Looks like a museum scan of a real ancient manuscript on silk, flat even lighting. Colour palette: #CDB98C, #B7A273, #2A211B, #C8321E. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s09.png"
+    },
+    {
+      "id": "s10",
+      "name": "铜官窑·窑火",
+      "route": "ai_video",
+      "arc": "mid",
+      "guide": "geometry_guides/arc-mid-2048x1152.png",
+      "needed_for_paid_upgrade": true,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. One large subject fills the whole 16:9 frame. Render the light-grey upper region as the soot-blackened brick arch of the kiln mouth, rows of old bricks barely lit by the fire below. Render the dark-grey lower region as roaring amber-orange kiln fire filling the firing chamber of an old Changsha Tongguan dragon kiln, rolling flames and drifting sparks, silhouettes of stacked saggars at the very bottom. The curve is an internal structural boundary of the subject. Photorealistic documentary photograph, natural light, fine detail. Colour palette: #120C0A, #3A1408, #E8742A, #FFD27A. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a broad convex arc (like the crest of a hill): at the left and right image edges it sits about 15% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: roaring amber-orange kiln fire filling the firing chamber of an old Changsha Tongguan dragon kiln, rolling flames and drifting sparks, silhouettes of stacked saggars at the very bottom. Above the curve: the soot-blackened brick arch of the kiln mouth, rows of old bricks barely lit by the fire below. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Photorealistic documentary photograph, natural light, fine detail. Colour palette: #120C0A, #3A1408, #E8742A, #FFD27A. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s10.png"
+    },
+    {
+      "id": "s11",
+      "name": "醴陵·釉下五彩",
+      "route": "blender",
+      "arc": "steep",
+      "guide": "geometry_guides/arc-steep-2048x1152.png",
+      "needed_for_paid_upgrade": false,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with the rounded shoulder of a thin white Liling underglaze five-colour porcelain vase, extreme close-up so its top curve forms the horizon: soft watery pink blossoms, grey-green leaves and fine branches under a clear glassy glaze. Replace the light-grey upper region with a clean pale grey-celadon studio background. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #E4E7E2, #F7F6F1, #D9788A, #6F9B7A. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a pronounced convex dome (like the top of a fruit in macro): at the left and right image edges it sits about 28% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: the rounded shoulder of a thin white Liling underglaze five-colour porcelain vase, extreme close-up so its top curve forms the horizon: soft watery pink blossoms, grey-green leaves and fine branches under a clear glassy glaze. Above the curve: a clean pale grey-celadon studio background. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #E4E7E2, #F7F6F1, #D9788A, #6F9B7A. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s11.png"
+    },
+    {
+      "id": "s12",
+      "name": "苗银·项圈",
+      "route": "blender",
+      "arc": "mid",
+      "guide": "geometry_guides/arc-mid-2048x1152.png",
+      "needed_for_paid_upgrade": false,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with nested Miao silver neck rings from western Hunan lying on black velvet, seen from a low angle so the far edge of the largest ring forms the horizon: thick hand-twisted silver with engraved bands, crisp cold highlights. Replace the light-grey upper region with black velvet falling into darkness. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #0B0B0D, #2A2C30, #C9CED3, #FFFFFF. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a broad convex arc (like the crest of a hill): at the left and right image edges it sits about 15% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: nested Miao silver neck rings from western Hunan lying on black velvet, seen from a low angle so the far edge of the largest ring forms the horizon: thick hand-twisted silver with engraved bands, crisp cold highlights. Above the curve: black velvet falling into darkness. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #0B0B0D, #2A2C30, #C9CED3, #FFFFFF. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s12.png"
+    },
+    {
+      "id": "s13",
+      "name": "茶山·晨雾",
+      "route": "ai_still",
+      "arc": "mid",
+      "guide": "geometry_guides/arc-mid-2048x1152.png",
+      "needed_for_paid_upgrade": true,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with a rounded tea hill in Anhua, Hunan in morning mist: neat rows of clipped tea bushes following the contours of the hill like green stripes, dew-fresh, soft light. Replace the light-grey upper region with an empty pale misty white sky. Photorealistic documentary photograph, natural light, fine detail. Colour palette: #E6E9E1, #B9CDB4, #5E8C5A, #2F5A3A. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a broad convex arc (like the crest of a hill): at the left and right image edges it sits about 15% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: a rounded tea hill in Anhua, Hunan in morning mist: neat rows of clipped tea bushes following the contours of the hill like green stripes, dew-fresh, soft light. Above the curve: an empty pale misty white sky. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Photorealistic documentary photograph, natural light, fine detail. Colour palette: #E6E9E1, #B9CDB4, #5E8C5A, #2F5A3A. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s13.png"
+    },
+    {
+      "id": "s14",
+      "name": "南岳衡山·祝融峰黎明",
+      "route": "ai_still",
+      "arc": "mid",
+      "guide": "geometry_guides/arc-mid-2048x1152.png",
+      "needed_for_paid_upgrade": true,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with the black silhouette of the rounded summit ridge of Zhurong Peak on Mount Heng (Nanyue) before dawn, pine trees fringing the ridge, one tiny stone temple with a single warm lit window on the crest. Replace the light-grey upper region with a deep indigo pre-dawn sky with a thin ember-red band hugging the ridge, smooth gradient, no clouds. Photorealistic documentary photograph, natural light, fine detail. Colour palette: #0A0E18, #182338, #C8321E, #F2B36B. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a broad convex arc (like the crest of a hill): at the left and right image edges it sits about 15% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: the black silhouette of the rounded summit ridge of Zhurong Peak on Mount Heng (Nanyue) before dawn, pine trees fringing the ridge, one tiny stone temple with a single warm lit window on the crest. Above the curve: a deep indigo pre-dawn sky with a thin ember-red band hugging the ridge, smooth gradient, no clouds. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Photorealistic documentary photograph, natural light, fine detail. Colour palette: #0A0E18, #182338, #C8321E, #F2B36B. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s14.png"
+    },
+    {
+      "id": "s15",
+      "name": "株洲·高铁车头",
+      "route": "blender",
+      "arc": "steep",
+      "guide": "geometry_guides/arc-steep-2048x1152.png",
+      "needed_for_paid_upgrade": false,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with the nose of a white high-speed train seen exactly head-on in a studio (Zhuzhou, Hunan builds China's electric locomotives): the smooth arched roof of the car body forms the horizon, glossy white paint, a dark wrap-around windscreen, one cinnabar-red stripe, two slim headlights. Replace the light-grey upper region with a seamless pale grey studio backdrop. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #E9EAE8, #FFFFFF, #C8321E, #1B2126. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a pronounced convex dome (like the top of a fruit in macro): at the left and right image edges it sits about 28% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: the nose of a white high-speed train seen exactly head-on in a studio (Zhuzhou, Hunan builds China's electric locomotives): the smooth arched roof of the car body forms the horizon, glossy white paint, a dark wrap-around windscreen, one cinnabar-red stripe, two slim headlights. Above the curve: a seamless pale grey studio backdrop. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #E9EAE8, #FFFFFF, #C8321E, #1B2126. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s15.png"
+    },
+    {
+      "id": "s16",
+      "name": "长沙·盾构刀盘",
+      "route": "blender",
+      "arc": "mid",
+      "guide": "geometry_guides/arc-mid-2048x1152.png",
+      "needed_for_paid_upgrade": false,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with the top section of the giant steel cutterhead of a tunnel boring machine built in Changsha, facing the camera: radial steel spokes, rows of disc cutters, worn plates, lit by a warm work light from the side. Replace the light-grey upper region with the darkness of the tunnel. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #0C0D0F, #2B2F33, #8C939A, #E8742A. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a broad convex arc (like the crest of a hill): at the left and right image edges it sits about 15% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: the top section of the giant steel cutterhead of a tunnel boring machine built in Changsha, facing the camera: radial steel spokes, rows of disc cutters, worn plates, lit by a warm work light from the side. Above the curve: the darkness of the tunnel. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #0C0D0F, #2B2F33, #8C939A, #E8742A. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s16.png"
+    },
+    {
+      "id": "s17",
+      "name": "橘子洲·橘",
+      "route": "blender",
+      "arc": "steep",
+      "guide": "geometry_guides/arc-steep-2048x1152.png",
+      "needed_for_paid_upgrade": false,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with an extreme macro of the skin of a fresh mandarin orange, cropped so close that only its top curved edge forms the horizon, glistening pores and oil glands. Replace the light-grey upper region with a clean pale mist-celadon background. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #DDE7E3, #F29A2E, #E9761A, #FFD08A. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a pronounced convex dome (like the top of a fruit in macro): at the left and right image edges it sits about 28% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: an extreme macro of the skin of a fresh mandarin orange, cropped so close that only its top curved edge forms the horizon, glistening pores and oil glands. Above the curve: a clean pale mist-celadon background. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #DDE7E3, #F29A2E, #E9761A, #FFD08A. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s17.png"
+    },
+    {
+      "id": "s18",
+      "name": "土家织锦·西兰卡普",
+      "route": "code",
+      "arc": "flat",
+      "guide": "geometry_guides/arc-flat-2048x1152.png",
+      "needed_for_paid_upgrade": false,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with Tujia brocade (xilankapu) from western Hunan: bold geometric hook and diamond motifs woven in cinnabar red, gold, teal and black, the upper selvedge of the cloth forming a gentle curve. Replace the light-grey upper region with a near-black background. Clean, precise, graphic. Colour palette: #0F0C0B, #C8321E, #C9A04A, #2F6F73. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a very gentle, almost flat convex curve (like the horizon of a huge lake): at the left and right image edges it sits only about 6% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: Tujia brocade (xilankapu) from western Hunan: bold geometric hook and diamond motifs woven in cinnabar red, gold, teal and black, the upper selvedge of the cloth forming a gentle curve. Above the curve: a near-black background. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Clean, precise, graphic. Colour palette: #0F0C0B, #C8321E, #C9A04A, #2F6F73. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s18.png"
+    },
+    {
+      "id": "s19",
+      "name": "湘莲·荷叶露珠",
+      "route": "blender",
+      "arc": "mid",
+      "guide": "geometry_guides/arc-mid-2048x1152.png",
+      "needed_for_paid_upgrade": false,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with a single large lotus leaf seen from a low angle so its far rim forms the horizon, matte waxy green with radiating veins, a few clear dew drops resting near the centre. Replace the light-grey upper region with a soft pale grey-green misty background. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #E3E9E2, #7FB07A, #3F7A4C, #FFFFFF. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a broad convex arc (like the crest of a hill): at the left and right image edges it sits about 15% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: a single large lotus leaf seen from a low angle so its far rim forms the horizon, matte waxy green with radiating veins, a few clear dew drops resting near the centre. Above the curve: a soft pale grey-green misty background. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #E3E9E2, #7FB07A, #3F7A4C, #FFFFFF. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s19.png"
+    },
+    {
+      "id": "s20",
+      "name": "湘西苗鼓",
+      "route": "blender",
+      "arc": "mid",
+      "guide": "geometry_guides/arc-mid-2048x1152.png",
+      "needed_for_paid_upgrade": false,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with the top of a large Miao drum from western Hunan facing the camera: a cinnabar-red lacquered wooden hoop studded with a ring of brass nails, and the pale cowhide drumhead below it. Replace the light-grey upper region with a near-black background. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #0E0A09, #8E1710, #C8321E, #D9C7A2. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a broad convex arc (like the crest of a hill): at the left and right image edges it sits about 15% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: the top of a large Miao drum from western Hunan facing the camera: a cinnabar-red lacquered wooden hoop studded with a ring of brass nails, and the pale cowhide drumhead below it. Above the curve: a near-black background. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #0E0A09, #8E1710, #C8321E, #D9C7A2. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s20.png"
+    },
+    {
+      "id": "s21",
+      "name": "洞庭江豚",
+      "route": "ai_still",
+      "arc": "mid",
+      "guide": "geometry_guides/arc-mid-2048x1152.png",
+      "needed_for_paid_upgrade": true,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with the smooth finless back of a Yangtze finless porpoise surfacing in Dongting Lake, wet blue-grey skin with a soft highlight, thin sheets of water sliding off, pale silver water around it. Replace the light-grey upper region with an empty pale overcast silver sky. Photorealistic documentary photograph, natural light, fine detail. Colour palette: #E4E6E1, #C6CFCE, #5A6A73, #2E3B43. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a broad convex arc (like the crest of a hill): at the left and right image edges it sits about 15% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: the smooth finless back of a Yangtze finless porpoise surfacing in Dongting Lake, wet blue-grey skin with a soft highlight, thin sheets of water sliding off, pale silver water around it. Above the curve: an empty pale overcast silver sky. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Photorealistic documentary photograph, natural light, fine detail. Colour palette: #E4E6E1, #C6CFCE, #5A6A73, #2E3B43. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s21.png"
+    },
+    {
+      "id": "s22",
+      "name": "安化黑茶·千两茶切片",
+      "route": "blender",
+      "arc": "mid",
+      "guide": "geometry_guides/arc-mid-2048x1152.png",
+      "needed_for_paid_upgrade": false,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with a round slice of Anhua qianliang dark tea seen from a low angle so its far edge forms the horizon: densely compressed dark brown tea leaves and stems, a few golden specks, raking light. Replace the light-grey upper region with a near-black background. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #0B0908, #2A1C12, #5A3A1E, #C9A04A. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a broad convex arc (like the crest of a hill): at the left and right image edges it sits about 15% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: a round slice of Anhua qianliang dark tea seen from a low angle so its far edge forms the horizon: densely compressed dark brown tea leaves and stems, a few golden specks, raking light. Above the curve: a near-black background. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Studio product photograph, physically plausible materials and soft box lighting. Colour palette: #0B0908, #2A1C12, #5A3A1E, #C9A04A. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s22.png"
+    },
+    {
+      "id": "s23",
+      "name": "浏阳烟花",
+      "route": "code",
+      "arc": "steep",
+      "guide": "geometry_guides/arc-steep-2048x1152.png",
+      "needed_for_paid_upgrade": false,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with a single huge golden chrysanthemum firework from Liuyang at full bloom, its outer shell of sparks forming a dome, trails streaming back towards the burst centre below the frame. Replace the light-grey upper region with a pure black night sky. Clean, precise, graphic. Colour palette: #06070B, #C8321E, #F2B36B, #FFF2CF. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a pronounced convex dome (like the top of a fruit in macro): at the left and right image edges it sits about 28% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: a single huge golden chrysanthemum firework from Liuyang at full bloom, its outer shell of sparks forming a dome, trails streaming back towards the burst centre below the frame. Above the curve: a pure black night sky. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Clean, precise, graphic. Colour palette: #06070B, #C8321E, #F2B36B, #FFF2CF. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s23.png"
+    },
+    {
+      "id": "s24",
+      "name": "洞庭夜·回到湖上",
+      "route": "code",
+      "arc": "flat",
+      "guide": "geometry_guides/arc-flat-2048x1152.png",
+      "needed_for_paid_upgrade": false,
+      "prompt_with_guide": "Use the input image strictly as a layout guide: keep the exact curved boundary in the exact same position and curvature. Replace the dark-grey lower region with the still black surface of Dongting Lake at night, a faint ember-coloured afterglow on the horizon and its long soft reflection, a single ring of ripples. Replace the light-grey upper region with an empty near-black night sky. Clean, precise, graphic. Colour palette: #07090D, #10161C, #2A1A14, #F2B36B. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "prompt_text_only": "Wide 16:9 composition, locked-off camera, perfectly level. The picture is divided by ONE continuous smooth curve that runs across the full width: a very gentle, almost flat convex curve (like the horizon of a huge lake): at the left and right image edges it sits only about 6% of the image height lower than at the centre. The highest point of the curve is exactly at the horizontal centre of the image and almost exactly at half height (50.5%). Below the curve: the still black surface of Dongting Lake at night, a faint ember-coloured afterglow on the horizon and its long soft reflection, a single ring of ripples. Above the curve: an empty near-black night sky. The curve must be the subject's own natural shape, not a drawn line. The upper half stays completely empty and even so that large type can sit there. Clean, precise, graphic. Colour palette: #07090D, #10161C, #2A1A14, #F2B36B. no text, no letters, no numbers, no logo, no watermark, no frame, no border, no people facing camera, no lens flare, no tilted horizon, no objects in the upper half of the image.",
+      "out": "assets/raw/s24.png"
+    }
+  ]
+}
