@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the procedural shots into assets/aligned/<id>/NNNN.jpg (already in final coordinates).
 
-  python3 shots/make_code_shots.py            # every shot whose free route is code
+  python3 shots/make_code_shots.py            # every procedural shot that has no plate in assets/raw/
   python3 shots/make_code_shots.py s04 s23    # only these
   python3 shots/make_code_shots.py --still    # one middle frame each, to scratch/, for look development
 """
@@ -44,7 +44,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("ids", nargs="*"); ap.add_argument("--still", action="store_true")
     ap.add_argument("--out", default=str(ROOT / "qa" / "lookdev")); ap.add_argument("-j", type=int, default=4)
     a = ap.parse_args()
-    ids = a.ids or sorted(REG)
+    has_plate = lambda i: any((ASSETS / "raw" / f"{i}{e}").exists() for e in (".png", ".jpg", ".jpeg", ".mp4")) or (ASSETS / "raw" / i).is_dir()
+    ids = a.ids or [i for i in sorted(REG) if not has_plate(i)]          # a generated / rendered plate wins; name a shot to force it
     Path(a.out).mkdir(parents=True, exist_ok=True)
     with Pool(a.j) as p:
         for sid, n, dt in p.imap_unordered(render, [(i, a.still, a.out) for i in ids]):

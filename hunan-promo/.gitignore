@@ -6,6 +6,13 @@ assets/aligned/
 assets/raw/*
 !assets/raw/web_manifest.json
 !assets/raw/README.md
+# the generated plates the film uses (paid: keep them); spare candidates in assets/raw/gen/ stay local
+!assets/raw/s[0-9][0-9].png
+!assets/raw/gen/
+assets/raw/gen/*
+!assets/raw/gen/*.prompt.txt
+# the ElevenLabs take as delivered; the wav is decoded from it by audio/mix_eleven.py
+audio/eleven/*.wav
 assets/textures/
 assets/video/
 assets/plates/

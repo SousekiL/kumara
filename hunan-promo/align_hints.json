@@ -1,0 +1,23 @@
+{
+ "s03": {
+  "max_up": 1.2,
+  "why": "painted hill is steeper than the mid class; matching it exactly needs 1.76x upscale - keep 1.52x and a slightly tighter arc; calm_upper: the silk weave above the ridge is quieted so the upper half reads as empty",
+  "calm_upper": {
+   "gain": 1.0,
+   "detail": 0.3,
+   "sigma": 6.0
+  }
+ },
+ "s13": {
+  "max_up": 1.2,
+  "why": "tea hill sits low in the plate; cap the upscale at 1.51x"
+ },
+ "s02": {
+  "calm_upper": {
+   "gain": 0.35,
+   "detail": 0.3,
+   "sigma": 8.0
+  },
+  "why": "the generated cave roof is lit like a subject; the storyboard asks for near-black rock with faint streaks, as when exposing for the bright opening"
+ }
+}

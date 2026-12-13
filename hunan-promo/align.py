@@ -9,6 +9,7 @@ Output:                      assets/aligned/<id>.png  or  assets/aligned/<id>/NN
 One transform per shot (the camera is locked): uniform scale + translation, solved on the first frame.
 Shots that already live in assets/aligned (procedural shots are drawn in final coordinates) are measured, not moved.
 Optional per-shot search windows / overrides: align_hints.json  {"s06": {"crest_y": [0.4, 0.6], "sag": [0.2, 0.4]}}
+  "max_up": cap the upscale; "calm_upper": {gain, detail, sigma} grades the field above the arc (see lib/arc.calm_upper)
 
   python3 align.py            # align whatever is in assets/raw, then measure everything and build contact_sheet.jpg
   python3 align.py s06 s11    # only these shots
@@ -62,16 +63,19 @@ def align_shot(shot):
     h, w = first.shape[:2]
     hint = HINTS.get(sid, {})
     det = hint["manual"] if "manual" in hint else arc.detect(first, hint)
-    tf = arc.solve(det, w, h, shot["arc"])
+    tf = arc.solve(det, w, h, shot["arc"], hint.get("max_up", 1.5))   # max_up: cap the upscale, accept a tighter arc
     # the same uniform scale on both axes: aspect of every object is preserved by construction
     rec = {"id": sid, "raw": kind, "raw_size": [w, h], "detected": det, "transform": tf, "flags": []}
     if tf["scale"] > 1.6: rec["flags"].append("upscaled>1.6x: plate too small or crest too far from centre")
-    if tf["scale_curvature"] < tf["scale_cover"] * 0.75: rec["flags"].append("arc steeper than its class (kept: curvature is never forced)")
+    if tf["scale_curvature"] < tf["scale_cover"] * 0.75: rec["flags"].append("arc flatter than its class (kept: curvature is never forced)")
     if det.get("coverage", 1) < 0.5: rec["flags"].append("weak arc: under half the columns found an edge - add a hint or regenerate")
     if kind == "still":
         out = ALIGNED / f"{sid}.png"
         if (ALIGNED / sid).exists(): shutil.rmtree(ALIGNED / sid)
-        save_rgb(out, arc.apply(first, tf))
+        img = arc.apply(first, tf)
+        if "calm_upper" in hint:                                     # grade only: tone and fine texture above the arc
+            img = arc.calm_upper(img, shot["arc"], **hint["calm_upper"]); rec["graded"] = hint["calm_upper"]
+        save_rgb(out, img)
     else:
         out = ALIGNED / sid
         if out.exists(): shutil.rmtree(out)

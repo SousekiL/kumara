@@ -1,0 +1,20 @@
+{
+ "source": "ElevenLabs Music (eleven_music_v2_5), 1 take, 20 s, instrumental + audio/score.py",
+ "take_gain_db": 0.26,
+ "take_shift_s": 0.01,
+ "lufs": -14.0,
+ "peak_dbfs": -2.71,
+ "pre_drop_rms_db": -9.77,
+ "first_quarter_second_after_drop_rms_db": -24.84,
+ "air_rms_db": -32.82,
+ "section_rms_db": {
+  "0-4": -31.4,
+  "4-8": -30.1,
+  "8-11": -23.4,
+  "11-14": -15.7,
+  "14-16": -11.7,
+  "16-17.5": -28.0,
+  "17.5-20": -22.7
+ },
+ "drop_db": 15.07
+}

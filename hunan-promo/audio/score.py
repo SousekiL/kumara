@@ -168,8 +168,15 @@ def build():
     return m, cuts
 
 
-def render():
+def render(layer=None, synth_gain=None, ret_layer=None):
+    """layer: extra stereo audio (N samples) played before the drop - it goes through the same crescendo, cut and hall.
+    synth_gain: per-sample gain on the synthesised voices (lets a recorded layer lead early on).
+    ret_layer: extra stereo audio added from the return on."""
     m, cuts = build()
+    if synth_gain is not None:
+        m.dry *= synth_gain[:, None]; m.send *= synth_gain[:, None]
+    if layer is not None:
+        m.dry += layer; m.send += layer * 0.35
     # reverb impulse: 2.6 s of decaying noise, stereo-decorrelated
     n_ir = int(2.6 * SR); t = np.arange(n_ir) / SR
     ir = np.stack([rng.standard_normal(n_ir), rng.standard_normal(n_ir)], 1) * np.exp(-t / 0.55)[:, None]
@@ -197,6 +204,8 @@ def render():
     r.add("return_bell", T_RET + 2 * BEAT, bell(NOTE["D5"], 2.0), 0.06, send=1.0, log=False)
     rwet = np.stack([fftconvolve(r.send[:, c], ir[:, c])[:N] for c in (0, 1)], 1) * 0.02
     out += (r.dry + rwet) * 0.55
+    if ret_layer is not None:
+        out += ret_layer
     out *= np.clip((DUR - tt) / 0.35, 0, 1)[:, None]                    # last 0.35 s to silence
     m.events += r.events
 

@@ -1,21 +1,21 @@
 {
-  "audio": "audio/score.wav",
+  "audio": "audio/music_mix.wav",
   "shots": [
     {
       "id": "s01",
       "name": "洞庭晨雾·渔舟",
-      "source": "sequence",
+      "source": "still",
       "route": "ai_video",
       "frames": 48,
-      "files": 48
+      "files": 1
     },
     {
       "id": "s02",
       "name": "天门洞·吐雾",
-      "source": "sequence",
+      "source": "still",
       "route": "ai_video",
       "frames": 36,
-      "files": 36
+      "files": 1
     },
     {
       "id": "s03",
@@ -28,18 +28,18 @@
     {
       "id": "s04",
       "name": "紫鹊界梯田·蓝调水镜",
-      "source": "sequence",
+      "source": "still",
       "route": "ai_still",
       "frames": 24,
-      "files": 24
+      "files": 1
     },
     {
       "id": "s05",
       "name": "稻穗·微距",
-      "source": "sequence",
+      "source": "still",
       "route": "ai_video",
       "frames": 24,
-      "files": 24
+      "files": 1
     },
     {
       "id": "s06",
@@ -76,10 +76,10 @@
     {
       "id": "s10",
       "name": "铜官窑·窑火",
-      "source": "sequence",
+      "source": "still",
       "route": "ai_video",
       "frames": 12,
-      "files": 12
+      "files": 1
     },
     {
       "id": "s11",
@@ -100,10 +100,10 @@
     {
       "id": "s13",
       "name": "茶山·晨雾",
-      "source": "sequence",
+      "source": "still",
       "route": "ai_still",
       "frames": 12,
-      "files": 12
+      "files": 1
     },
     {
       "id": "s14",
@@ -164,10 +164,10 @@
     {
       "id": "s21",
       "name": "洞庭江豚",
-      "source": "sequence",
+      "source": "still",
       "route": "ai_still",
       "frames": 6,
-      "files": 6
+      "files": 1
     },
     {
       "id": "s22",

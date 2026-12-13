@@ -13,7 +13,7 @@ from __future__ import annotations
 import numpy as np
 import cv2
 from scipy.optimize import least_squares
-from .common import W, H, AX, AY, PROFILES, arc_circle
+from .common import W, H, AX, AY, PROFILES, arc_circle, depth, smooth
 
 DET_W = 960
 
@@ -130,6 +130,17 @@ def apply(img_rgb, tf):
         return cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
     M = np.float32([[s, 0, tf["dx"]], [0, s, tf["dy"]]])
     return cv2.warpAffine(img_rgb, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
+
+
+def calm_upper(img_rgb, arc_class, gain=1.0, detail=0.35, sigma=6.0, keep=12.0, ramp=60.0):
+    """A grade, not a geometry change: quiet the field above the arc so the type has an empty upper half.
+    Its tone is scaled by `gain` and its texture finer than `sigma` px is cut to `detail`.
+    A band `keep` px deep along the arc is left alone (the match-cut edge stays exactly as shot)."""
+    f = img_rgb.astype(np.float32) / 255.0
+    base = cv2.GaussianBlur(f, (0, 0), sigma)
+    calm = gain * (base + detail * (f - base))
+    m = smooth(-keep, -keep - ramp, depth(PROFILES[arc_class]))[..., None]   # 0 at the arc, 1 well above it
+    return np.clip((f + m * (calm - f)) * 255.0 + 0.5, 0, 255).astype(np.uint8)
 
 
 def measure(img_rgb, arc_class, window=0.07):

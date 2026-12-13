@@ -5,6 +5,7 @@
 
 Checks
   arc       crest of every shot measured in its first / middle / last plate frame (<= 3 px from (960, 545.4));
+            sideways, a crest more than 9 px off fails only if it moves the curve more than 3 px at the frame edge;
             shots without type are measured again in the decoded film
   geometry  every plate transform is one uniform scale + translation (no stretch, no rotation); film is 1920x1080
             square-pixel 24 fps, 480 frames
@@ -136,9 +137,13 @@ def main():
             continue
         fr = keep[s["start"] + s["frames"] // 2]
         m = arc.measure(fr, s["arc"])
-        film_arc[s["id"]] = {"dx": m["dx"], "dy": m["dy"], "R_ratio": m["R_ratio"]}
+        # a sideways crest error only matters as far as it moves the line: on a circle of radius R it shifts the
+        # curve at the frame edge by about |dx| * (W/2) / R (on a near-straight horizon the crest x is barely defined)
+        edge = abs(m["dx"]) * (W / 2) / max(m["R"], 1.0)
+        film_arc[s["id"]] = {"dx": m["dx"], "dy": m["dy"], "R_ratio": m["R_ratio"], "dx_edge_shift_px": round(edge, 2)}
     rep["arc"] = {"tolerance_px": TOL_ARC, "lock_point": [AX, AY], "plates": rows, "film_mid_frame": film_arc}
-    bad = [r["id"] for r in rows if r.get("ok") is False] + [k for k, m in film_arc.items() if abs(m["dy"]) > TOL_ARC or abs(m["dx"]) > 3 * TOL_ARC]
+    bad = [r["id"] for r in rows if r.get("ok") is False] + [k for k, m in film_arc.items()
+                                                                 if abs(m["dy"]) > TOL_ARC or (abs(m["dx"]) > 3 * TOL_ARC and m["dx_edge_shift_px"] > TOL_ARC)]
     missing = [r["id"] for r in rows if r.get("ok") is None]
     if bad:
         fails.append(f"arc: crest off the lock point in {sorted(set(bad))}")
@@ -268,7 +273,7 @@ def write_md(rep):
             L.append(f"| {r['id']} | {r['source']} | {' / '.join(f'{v:+.1f}' for v in r['dy'])} | {r['dx'][1]:+.1f} | {r['R_ratio'][1]:.2f} | {r['drift_in_shot_px']:.1f} | {'yes' if r['ok'] else 'NO'} |")
         else:
             L.append(f"| {r['id']} | {r['source']} | - | - | - | - | no plate |")
-    L += ["", "Measured again in the decoded film (shots without type): " + ", ".join(f"{k} {v['dy']:+.1f}" for k, v in rep["arc"]["film_mid_frame"].items()), ""]
+    L += ["", "Measured again in the decoded film (shots without type), dy / dx (edge shift): " + ", ".join(f"{k} {v['dy']:+.1f} / {v['dx']:+.1f} ({v['dx_edge_shift_px']:.1f})" for k, v in rep["arc"]["film_mid_frame"].items()), ""]
     L += ["## Cuts", "", f"{rep['cuts']['count']} cuts, all on the half-beat grid: {rep['cuts']['on_beat_grid']}, all single-frame hard cuts: {rep['cuts']['all_hard']}, stray cut-like changes: {rep['cuts']['stray_cut_like_changes'] or 'none'}", ""]
     L += ["| frame | time | beat | change | x neighbours |", "|---|---|---|---|---|"] + [f"| {r['frame']} | {r['time']:.3f} | {r['beat']:.1f} | {r['change']:.3f} | {r['vs_neighbours']} |" for r in rep["cuts"]["rows"]]
     L += ["", "## Motion / judder", "", "| shot | median change | moving | frozen | jumps |", "|---|---|---|---|---|"]
