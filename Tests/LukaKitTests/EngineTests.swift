@@ -300,6 +300,11 @@ import Testing
                 #expect(secondSpeaker?.name == "小琳")
                 #expect(transcript.lines[0].language == "en")
                 #expect(transcript.lines[1].language == "zh")
+            case .ja:
+                #expect(firstSpeaker?.name == "Alex")
+                #expect(secondSpeaker?.name == "美咲")
+                #expect(transcript.lines[0].language == "en")
+                #expect(transcript.lines[1].language == "ja")
             case .en, .system:
                 #expect(firstSpeaker?.name == "Mina")
                 #expect(secondSpeaker?.name == "Alex")
@@ -360,26 +365,28 @@ import Testing
 }
 
 @Suite struct StringsTests {
-    /// A repeated key in either table crashes on first use, so load both here.
+    /// A repeated key in any table crashes on first use, so load all of them here.
     /// Kumara adds Chinese-only strings, so Chinese may have keys Korean lacks; never the other way round.
+    /// Japanese comes from upstream: it may lack Kumara-only keys (they fall back to English), but must not keep stale ones.
     @Test func everyKoreanKeyHasAChineseTranslation() {
         #expect(Set(Strings.ko.keys).isSubset(of: Set(Strings.zh.keys)))
+        #expect(Set(Strings.ja.keys).isSubset(of: Set(Strings.zh.keys)))
         #expect(Strings.ko.values.allSatisfy { !$0.isEmpty })
         #expect(Strings.zh.values.allSatisfy { !$0.isEmpty })
+        #expect(Strings.ja.values.allSatisfy { !$0.isEmpty })
     }
 
     @Test func formatStringsKeepTheirPlaceholders() {
-        for (key, value) in Strings.ko.merging(Strings.zh, uniquingKeysWith: { a, _ in a }) {
+        for key in Strings.ko.merging(Strings.zh, uniquingKeysWith: { a, _ in a }).merging(Strings.ja, uniquingKeysWith: { a, _ in a }).keys {
             // Positional forms such as %2$d count too; a table without the key falls back to English.
             for kind in ["@", "d"] {
                 let wanted = Self.count(kind, in: key)
                 guard wanted > 0 else { continue }
-                for (name, table) in [("ko", Strings.ko), ("zh", Strings.zh)] {
+                for (name, table) in [("ko", Strings.ko), ("zh", Strings.zh), ("ja", Strings.ja)] {
                     guard let text = table[key] else { continue }
                     #expect(Self.count(kind, in: text) == wanted, "\(name): \(key)")
                 }
             }
-            _ = value
         }
     }
 
