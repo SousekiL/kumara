@@ -8,7 +8,32 @@ enum LukaFont {
     /// The font for Chinese and Japanese characters; empty lets macOS pick (PingFang for Chinese).
     nonisolated(unsafe) static var cjkFamily = ""
 
+    /// Captions, the transcript and the summary ask for the same few fonts on every update.
+    /// Matching a family and weight takes several milliseconds (7 ms for Roboto Regular), so each
+    /// font is made once and kept, by everything that tells it apart.
+    private struct Key: Hashable {
+        let family: String
+        let cjk: String
+        let size: CGFloat
+        let weight: CGFloat
+    }
+
+    nonisolated(unsafe) private static var made: [Key: NSFont] = [:]
+    private static let lock = NSLock()
+
     static func ns(_ family: String, size: CGFloat, weight: NSFont.Weight = .regular) -> NSFont {
+        let key = Key(family: family, cjk: cjkFamily, size: size, weight: weight.rawValue)
+        lock.lock()
+        defer { lock.unlock() }
+        if let font = made[key] { return font }
+        // Sizes change in steps as the window is resized; keep the cache from growing without end.
+        if made.count >= 256 { made.removeAll(keepingCapacity: true) }
+        let font = make(family, size: size, weight: weight, cjk: key.cjk)
+        made[key] = font
+        return font
+    }
+
+    private static func make(_ family: String, size: CGFloat, weight: NSFont.Weight, cjk cjkFamily: String) -> NSFont {
         var base: NSFont = .systemFont(ofSize: size, weight: weight)
         if !family.isEmpty {
             let descriptor = NSFontDescriptor(fontAttributes: [

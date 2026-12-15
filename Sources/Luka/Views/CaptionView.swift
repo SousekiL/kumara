@@ -158,7 +158,7 @@ struct CaptionSurface: View {
                             CaptionRowView(row: row, metrics: metrics, gutter: gutter)
                                 .transition(.asymmetric(
                                     insertion: .offset(y: row.height * 0.6).combined(with: .opacity),
-                                    removal: .opacity))
+                                    removal: Self.removal(of: row, top: row.id == rows.first?.id)))
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
@@ -174,6 +174,14 @@ struct CaptionSurface: View {
         .contentShape(.rect)
         .gesture(WindowDragGesture())
         .contextMenu { CaptionMenu() }
+    }
+
+    /// How a row leaves. The top row rolls out upward with the rows behind it: left to fade in place,
+    /// the row moving up into its slot would be drawn over it. Any other row (recognition took words
+    /// back, so the text got shorter) fades quickly, so the rows closing the gap barely cross it.
+    private static func removal(of row: CaptionRow, top: Bool) -> AnyTransition {
+        top ? AnyTransition.offset(y: -row.height).combined(with: .opacity)
+            : AnyTransition.opacity.animation(.easeOut(duration: 0.12))
     }
 }
 
